@@ -1,4 +1,4 @@
-Based on the architecture presented in class, here is how we can implement a similar CI/CD pipeline for Test-Driven Development using free tools and resources available via the GitHub Student Developer Pack.
+Based on the architecture presented in class, here is how we can implement a similar CI/CD pipeline for Test-Driven Development using free tools and resources available via the [GitHub Student Developer Pack](https://education.github.com/pack).
 
 ## Tool Replacement Strategy
 
