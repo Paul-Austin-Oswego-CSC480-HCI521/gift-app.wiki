@@ -1,6 +1,6 @@
 # Backend Team
 
-*Placeholder page.* This is the top-level home for the Backend (Full Stack) team's own documentation — import your docs here as you produce them.
+Top-level home for the Backend (Full Stack) team's own documentation. Import your own docs, API references, and setup notes here as you produce them.
 
 ## Class materials: building with Open Liberty
 
@@ -32,6 +32,3 @@ From the "Building Cloud-Native Java Applications with Open Liberty" class sessi
 See [Teams](Teams) for the current roster, focal point, and GitHub handles.
 
 See also: [Teams](Teams), [Team Workflow](Team-Workflow), [About](About)
-
----
-*Backend team: replace this page with your own documentation whenever you're ready.*
