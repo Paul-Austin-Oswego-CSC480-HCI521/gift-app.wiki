@@ -19,3 +19,4 @@
   - [SVT CI/CD Flow with GitOps](SVT-CI-CD-Flow-with-GitOps-(Student-%26-Free-Tier-Alternative))
 - [ADR: Database](ADR-Database)
 - [ADR: Deployment Target](ADR-Deployment-Target)
+- [ADR: App Name](ADR-App-Name)
