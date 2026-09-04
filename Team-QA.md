@@ -1,6 +1,6 @@
 # QA Team
 
-*Placeholder page.* This is the top-level home for the Quality Assurance team's own documentation — import your docs here as you produce them.
+Top-level home for the Quality Assurance team's own documentation. Import your own docs, test plans, and process notes here as you produce them.
 
 ## Class materials: SVT & testing fundamentals
 
@@ -33,6 +33,3 @@ From Rumana Haque's (IBM) "System Verification Test (SVT) Requirements" class se
 See [Teams](Teams) for the current roster and lead.
 
 See also: [Teams](Teams), [Team Workflow](Team-Workflow), [About](About), [ADR: CI/CD Pipeline](ADR-CI-CD-Pipeline)
-
----
-*QA team: replace this page with your own documentation whenever you're ready.*
