@@ -2,6 +2,19 @@
 
 *Placeholder page.* This is the top-level home for the Quality Assurance team's own documentation — import your docs here as you produce them.
 
+## Class materials: SVT & testing fundamentals
+
+From Rumana Haque's (IBM) "System Verification Test (SVT) Requirements" class session (9/2/2026):
+
+- **System Verification Test (SVT)** acts as the first customer for the application: it doesn't test every combination, but validates that an end-to-end flow works successfully — including usability testing (can someone actually follow our documentation to run the app).
+- Example SVT flow for a feature: attend the design discussion to understand it, understand the high-level functions involved, update the SVT/test application to exercise the feature, run it against the updated config to confirm it works, verify the full end-to-end scenario (e.g. a token propagating from the front end all the way through the JAX-RS backend), then stress test with multiple threads/logins. You don't need every combination — e.g. testing login with just two providers instead of all of them is fine if the end-to-end path (including the database) is covered.
+- **Load/stress testing tool**: [Apache JMeter](https://github.com/apache/jmeter) — used to drive multiple threads and run long-duration (24hr+) stress tests.
+- **Don't make testing an afterthought** — three practices that keep it from becoming one:
+  - Practice **Agile** methodology (small, working iterations you can actually run and test) rather than Waterfall.
+  - Use **Test-Driven Development (TDD)** — see [this TDD/DevOps overview](https://iq.opengenus.org/test-driven-development-devops/).
+  - Use **CI/CD** so the app can be built, tested, and deployed automatically and often. See [Red Hat: What is CI/CD?](https://www.redhat.com/en/topics/devops/what-is-ci-cd) and our own [CI/CD Pipeline ADR](ADR-CI-CD-Pipeline).
+- IBM's internal example of testing taken to scale: **NEST (Never Ending System Test)** — many environments running continuously under JMeter-driven load (typically >50% CPU), deployed via GitOps (deployment YAML stored in Git) onto Kubernetes/OpenShift using the WebSphere/Open Liberty Operators. A good real-world illustration of where "testing as a first-class, automated part of the pipeline" leads. See also [SVT CI/CD Flow with GitOps](SVT-CI-CD-Flow-with-GitOps-(Student-%26-Free-Tier-Alternative)) for our student/free-tier-scaled version of this idea.
+
 ## What might go here
 
 - Test plan(s) and test case docs
@@ -10,11 +23,16 @@
 - CI test-run results or links to test dashboards, once [CI/CD](ADR-CI-CD-Pipeline) is set up
 - Coordination notes with Full Stack ([Frontend](Team-Front-End), [Backend](Team-Backend)) on what's testable each sprint
 
+## Git/GitHub practice
+
+- [GitHub Skills: Introduction to GitHub](https://github.com/skills/introduction-to-github) — interactive, hands-on, ties into how we actually work in this repo. See [Branching and Pull Requests](Branching-and-Pull-Requests) for our specific conventions once you're comfortable with the basics.
+- [git-town](https://www.git-town.com/) — once you're comfortable with the basics, this is worth installing. It automates the repetitive parts of working in feature branches (branching off `main`, keeping your branch in sync as `main` moves, shipping it once the PR merges), which is a real time-saver once you're context-switching between several branches. See [Branching and Pull Requests](Branching-and-Pull-Requests) for the full workflow it fits into.
+
 ## Team roster
 
 See [Teams](Teams) for the current roster and lead.
 
-See also: [Teams](Teams), [Team Workflow](Team-Workflow), [About](About)
+See also: [Teams](Teams), [Team Workflow](Team-Workflow), [About](About), [ADR: CI/CD Pipeline](ADR-CI-CD-Pipeline)
 
 ---
 *QA team: replace this page with your own documentation whenever you're ready.*
