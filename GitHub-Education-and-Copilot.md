@@ -10,6 +10,8 @@ Apply at [github.com/settings/education/benefits](https://github.com/settings/ed
 
 Per Shauna in `#full-stack`: getting approved gets you access to more GitHub Actions features, GitHub Copilot, and a range of other developer tools for free, and you keep that access for 2 years. If your application is stuck or getting rejected, reach out to Shauna. She's been helping people work through approval issues and can help you too.
 
+**Tip:** students have had luck getting approved by uploading a screenshot of the student portal as their proof of enrollment on the GitHub Education application page, when other documents weren't going through.
+
 ## Signing up for free GitHub Copilot
 
 Once your Student Developer Pack application is approved, sign up for free Copilot access at [github.com/github-copilot/free_signup](https://github.com/github-copilot/free_signup).
