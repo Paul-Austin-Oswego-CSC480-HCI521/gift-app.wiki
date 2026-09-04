@@ -7,6 +7,7 @@
 - [Course Context](Course-Context)
 - [Teams](Teams)
 - [Team Workflow](Team-Workflow)
+- [GitHub Education and Copilot](GitHub-Education-and-Copilot)
 
 **Contributing**
 - [Branching and Pull Requests](Branching-and-Pull-Requests)
