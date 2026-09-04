@@ -8,6 +8,7 @@
 - [Teams](Teams)
 - [Team Workflow](Team-Workflow)
 - [GitHub Education and Copilot](GitHub-Education-and-Copilot)
+- [Figma Team](Figma-Team)
 
 **Contributing**
 - [Branching and Pull Requests](Branching-and-Pull-Requests)
