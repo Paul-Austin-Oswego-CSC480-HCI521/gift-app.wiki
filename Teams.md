@@ -25,6 +25,14 @@ Roster per the team spreadsheet, early September 2026, cross-checked against the
 
 **Product Owner:** TBD, to be confirmed after the first couple of weeks.
 
+
+## Team Drive Folders
+
+- **Full Stack:** [Google Drive folder](https://drive.google.com/drive/folders/14gqxerZ4fACExg5hVnCd0xIdH_7jAgL9?usp=sharing)
+- **Quality Assurance (QA):** [Google Drive folder](https://drive.google.com/drive/folders/16LnTMFnFck3afqziX4xWzCSLs02L1Oap?usp=sharing)
+- **Requirements:** [Google Drive folder](https://drive.google.com/drive/folders/1-JaEjP-4MjGhrye6-B8Qc6NBHiR4ayIz?usp=sharing)
+- **Usability:** [Google Drive folder](https://drive.google.com/drive/folders/13jABFlpNh-9rRw-xwtg_VXa6wYqNFXjF?usp=sharing)
+
 ## Stakeholders
 
 Not reviewers, listed here for reference:
