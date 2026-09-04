@@ -2,7 +2,7 @@
 
 `main` is protected. Nobody pushes directly to it. All changes land through a pull request.
 
-> **New to branches and pull requests?** If you haven't worked in a shared git repo with a team before, start with GitHub's [Hello World guide](https://docs.github.com/en/get-started/using-github/hello-world). It's a short, hands-on walkthrough of creating a branch, making a commit, opening a pull request, and merging it, and you don't need to know how to code or use the command line to follow it. The rest of this page assumes you're comfortable with those basics. If you want more hands on practice, (Learning Git Branching)[https://learngitbranching.js.org/] is also a good resource, based in the browser and set up kind of like a game.
+> **New to branches and pull requests?** If you haven't worked in a shared git repo with a team before, start with GitHub's [Hello World guide](https://docs.github.com/en/get-started/using-github/hello-world). It's a short, hands-on walkthrough of creating a branch, making a commit, opening a pull request, and merging it, and you don't need to know how to code or use the command line to follow it. The rest of this page assumes you're comfortable with those basics. If you want more hands on practice, [Learning Git Branching](https://learngitbranching.js.org/) is also a good resource, based in the browser and set up kind of like a game.
 
 ## How main is protected
 
