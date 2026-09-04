@@ -21,3 +21,5 @@ Use the sidebar to navigate directly to any page.
 - The [PR template](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/OZ-CSC-480-HCI-521-Fall-2026-Public/blob/main/.github/PULL_REQUEST_TEMPLATE.md) when opening a pull request.
 
 Something out of date or missing? Anyone on the team can edit this wiki — open the page and click Edit, or ask the GitHub admin ([Teams](Teams)) if you're not sure you have access.
+
+[edits in this wiki by Shauna are done in conjunction with Claude - active updates are occurring via automations that crawl discord and team documentation sources for a unifed source of truth, but other team members updating via any method does not interfere or break this. it is welcomed]
