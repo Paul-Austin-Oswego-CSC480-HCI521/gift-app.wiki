@@ -16,6 +16,8 @@ Full write-up of free and open-source tooling options: [SVT CI CD Flow with GitO
 
 That page is a **list of ideas for what's available at no cost**, based on the SVT/GitOps architecture covered in class, not a recommendation or decision. It covers candidates for source control (already GitHub), CI server (GitHub Actions or Jenkins), artifact registry (GitHub Packages), load testing (JMeter), browser testing (BrowserStack via Student Pack), a database option, GitOps agent (Argo CD), and a deployment target.
 
+Frontend-specific input for this discussion: [Frontend CI Proposal](Frontend-CI-Proposal) — Storybook build + accessibility check + Chromatic visual regression, ready to wire in once this ADR is decided.
+
 ## Decision
 
 Not yet made. QA and Full Stack should record the decision here once it's settled, along with the reasoning.

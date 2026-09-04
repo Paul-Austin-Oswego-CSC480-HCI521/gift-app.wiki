@@ -4,7 +4,7 @@ Top-level home for the Front-End team's own documentation. As we build out real 
 
 Right now this page is the team's **onboarding learning plan** — everyone on Front-End has worked with HTML/CSS before, but not with a JS framework or a component-based design system. This plan gets you from "comfortable with HTML/CSS" to "ready to write our actual front end" as fast as reasonably possible.
 
-Team roster: [Teams](Teams). Where we're headed architecture-wise: [ADR: Frontend Framework](ADR-Frontend-Framework) and [Front End UI Framework options](Front-End-UI-Framework-options) — as of early September 2026 the team is leaning toward **Web Components**, possibly paired with the **Carbon Design System**, but nothing's locked in yet. This plan is written to be useful either way.
+Team roster: [Teams](Teams). Where we're headed architecture-wise: **decided (2026-09-04)** — we're building with the **Carbon Design System's Web Components implementation** (`@carbon/web-components`), plain JavaScript to start. See [ADR: Frontend Framework](ADR-Frontend-Framework) and [Front End UI Framework options](Front-End-UI-Framework-options) for the full reasoning. Once `/frontend/` exists in the repo, see its `README.md` there for hands-on setup steps — this page stays focused on background/learning.
 
 ## Team tools
 
@@ -19,25 +19,25 @@ Budget: **3 days or less**, roughly 2-3 hours/day. Do these in order — each on
 
 1. **JavaScript essentials (Day 1, ~2 hrs).** You know HTML/CSS, so skip straight to the JS modules of [Complete Intro to Web Development, v3](https://frontendmasters.com/courses/web-development-v3/javascript-intro/) (Frontend Masters — free via the Student Pack, see below). Focus on: variables/scope, functions and arrow functions, arrays/objects, the DOM, and `fetch`/`async`/`await`. If you'd rather have something shorter and free without an account, [MDN's JavaScript First Steps](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting) covers the same ground.
 
-2. **Component-based thinking (Day 1–2, ~2 hrs).** This is the actual mental-model shift from plain HTML/CSS. Watch/work through [Frontend Masters: Web Components](https://frontendmasters.com/courses/web-components/introduction/) — it teaches Custom Elements, Shadow DOM, and templates, which map directly to where the ADR is currently leaning. Even if we end up on a framework instead, this course explains *why* component-based UI exists and the vocabulary (props, state, composition) carries straight over.
+2. **Component-based thinking (Day 1–2, ~2 hrs).** This is the actual mental-model shift from plain HTML/CSS. Watch/work through [Frontend Masters: Web Components](https://frontendmasters.com/courses/web-components/introduction/) — it teaches Custom Elements, Shadow DOM, and templates, which is exactly what we're building on (Carbon's Web Components are built with [Lit](https://lit.dev/), a thin layer on top of these same APIs).
 
-3. **Design systems basics (Day 2, ~1 hr).** Skim the [Carbon Design System "Get started" guide](https://carbondesignsystem.com/) and browse a few components in its library. Carbon is the design system named in our ADR (IBM's, built for Open Liberty-style backends, with implementations for Web Components, React, Angular, Vue, and Svelte). You don't need to build anything yet — just get a feel for what "using a design system" means day-to-day: importing pre-built components, theming via tokens, and following documented usage patterns instead of hand-rolling every button and form field.
+3. **Design systems basics (Day 2, ~1 hr).** Skim the [Carbon Design System "Get started" guide](https://carbondesignsystem.com/) and browse a few components in its library, specifically the **Web Components** implementation — that's what we're building with. You don't need to build anything yet — just get a feel for what "using a design system" means day-to-day: importing pre-built components, theming via tokens, and following documented usage patterns instead of hand-rolling every button and form field.
 
-4. **Framework primer, just in case (Day 2–3, ~2-3 hrs).** The ADR isn't final, so get a light touch on the SPA-framework path too:
-   - [Scrimba's free React path](https://scrimba.com/github-education) (redeem your free month through the Student Pack) for a fast, interactive intro to React — the framework Open Liberty's own guides most directly support.
-   - Then skim Open Liberty's official [Consuming a RESTful web service with ReactJS](https://openliberty.io/guides/rest-client-reactjs.html) guide (or the [Angular version](https://openliberty.io/guides/rest-client-angular.html) if that's more your interest) so you can see exactly how our backend would hand data to a framework-based front end.
+4. **Read the decision doc (30 min).** Read [ADR: Frontend Framework](ADR-Frontend-Framework) and [Front End UI Framework options](Front-End-UI-Framework-options) so you understand why we landed here, then head to `/frontend/README.md` in the repo for hands-on setup.
 
-5. **Read the decision doc (30 min).** Read [ADR: Frontend Framework](ADR-Frontend-Framework) and [Front End UI Framework options](Front-End-UI-Framework-options) so you understand the tradeoffs the team is weighing and can speak up once you have an opinion.
+**Optional / background (not required):** the team briefly considered React or Angular before settling on Carbon's Web Components. If you're curious how the backend would hand data to a framework-based front end instead, [Scrimba's free React path](https://scrimba.com/github-education) (via the Student Pack) plus Open Liberty's official [Consuming a RESTful web service with ReactJS](https://openliberty.io/guides/rest-client-reactjs.html) guide are still good reads — just not required for this project.
 
 ## References — while you work
 
 Keep these open once you're actually building. Not meant to be read front-to-back — dip in as needed.
 
-**Web Components / vanilla path**
+**Web Components / Carbon (what we're building with)**
 - [MDN: Web Components](https://developer.mozilla.org/en-US/docs/Web/API/Web_Components) — the canonical reference for Custom Elements, Shadow DOM, and HTML templates.
-- [Carbon Design System components](https://carbondesignsystem.com/components/overview/) — component-by-component docs, including the Web Components implementation.
+- [Carbon Design System components](https://carbondesignsystem.com/components/overview/) — component-by-component docs, including the Web Components implementation (`@carbon/web-components`).
+- [Lit docs](https://lit.dev/) — the small library Carbon's Web Components are built on; useful once you're customizing beyond what Carbon ships out of the box.
+- `/frontend/docs/carbon-conventions.md` in the repo (once it exists) — our team-specific usage conventions.
 
-**If we land on a framework instead**
+**Optional background: if we ever revisit a framework**
 - [React docs](https://react.dev/) / [Angular docs](https://angular.dev/) — official references.
 - Open Liberty guides: [rest-client-reactjs](https://openliberty.io/guides/rest-client-reactjs.html), [rest-client-angular](https://openliberty.io/guides/rest-client-angular.html) — tied directly to our backend stack.
 - [Carbon Design System](https://carbondesignsystem.com/) React/Angular/Vue implementations.
@@ -52,6 +52,10 @@ Keep these open once you're actually building. Not meant to be read front-to-bac
 **Git/GitHub practice**
 - [GitHub Skills: Introduction to GitHub](https://github.com/skills/introduction-to-github) — interactive, hands-on, ties into how we actually work in this repo. See [Branching and Pull Requests](Branching-and-Pull-Requests) for our specific conventions once you're comfortable with the basics.
 - [git-town](https://www.git-town.com/) — once you're comfortable with the basics, this is worth installing. It automates the repetitive parts of working in feature branches (branching off `main`, keeping your branch in sync as `main` moves, shipping it once the PR merges), which is a real time-saver once you're context-switching between several branches. See [Branching and Pull Requests](Branching-and-Pull-Requests) for the full workflow it fits into.
+
+## Coordinating with Backend
+
+`/frontend/docs/api-expectations.md` in the repo documents what the frontend expects from the Open Liberty backend (CORS for local dev, JWT header convention, env var conventions). It's expectations for Backend (led by Andrew's work standing up Open Liberty) to build against, not a finalized contract — keep it updated as real endpoints land. Wiring up an actual working connection between `/frontend/` and the backend is a follow-up task once both sides have a first PR merged, not something to block on now.
 
 ## Team notes
 

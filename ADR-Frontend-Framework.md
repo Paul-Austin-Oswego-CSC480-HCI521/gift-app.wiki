@@ -2,7 +2,7 @@
 
 Parent page: [Decisions](Decisions)
 
-**Status:** Proposed. No decision yet.
+**Status:** Decided (2026-09-04).
 
 ## Context
 
@@ -16,17 +16,26 @@ In short:
 
 1. **React or Angular** as a decoupled single-page application, fetching from Open Liberty's REST endpoints. Open Liberty has official guides for both.
 2. **Jakarta Faces (JSF)**, server-side rendering built directly into Open Liberty via the `faces` feature, often paired with PrimeFaces for components.
-3. **IBM Carbon Design System** as a component library on top of whichever framework is chosen (has React, Angular, Vue, and Svelte implementations).
+3. **IBM Carbon Design System** as a component library on top of whichever framework is chosen (has React, Angular, Vue, and Svelte implementations, plus its own official Web Components implementation, `@carbon/web-components`).
 4. **Plain web components**, discussed informally in the front-end channel as a lighter-weight alternative that's closer to HTML but still component-based.
 
-As of early September 2026, the team has been leaning toward web components rather than the earlier React-plus-Carbon idea, but this hasn't been formally decided. Language choice (JavaScript vs. TypeScript) is tied to this decision too.
+As of early September 2026, the team had been leaning toward web components rather than the earlier React-plus-Carbon idea, but hadn't formally decided. It turns out those two directions weren't actually in tension: Carbon ships its own official Web Components implementation, so we don't have to choose between "the lighter-weight path the team was leaning toward" and "a real design system."
 
 ## Decision
 
-Not yet made. Full Stack (Frontend) should record the decision here once it's settled, along with the reasoning.
+**IBM Carbon Design System via its Web Components implementation (`@carbon/web-components`, built on Lit)**, built as a decoupled single-page app fetching from Open Liberty's REST endpoints (per option 1/4 above, not JSF).
+
+Reasoning:
+- **Matches the team's existing lean toward web components.** Everyone on Frontend started from HTML/CSS only. Web Components are the smaller conceptual jump from that — custom elements, templates, and the DOM APIs they already have some exposure to — versus learning a full framework's component/state model (React, Angular) from scratch at the same time as everything else.
+- **Still gets a real design system.** Carbon is WCAG-aligned out of the box, themeable via design tokens, and has a mature Figma library, which matters for accessibility (a course requirement) and for design-to-dev handoff.
+- **No dependency on a JS framework.** Removes React/Angular from the stack entirely for now; nothing here blocks adopting one later if a real need shows up.
+- **Language:** plain JavaScript to start, not TypeScript. The team is new to JavaScript itself, and `@carbon/web-components` can be consumed from plain JS without a TS build step. TypeScript can be introduced incrementally later once the team is comfortable — see [Team-Front-End](Team-Front-End).
 
 ## Consequences
 
-TBD once a decision is made.
+- Frontend code lives in `/frontend/` (already reserved in [CODEOWNERS](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/OZ-CSC-480-HCI-521-Fall-2026-Public/blob/main/.github/CODEOWNERS)), built with Vite, no framework dependency.
+- [Storybook](https://storybook.js.org/) (`@storybook/web-components-vite`) is the component development/documentation environment, with [Chromatic](https://www.chromatic.com/) for visual regression testing. See [Team-Front-End](Team-Front-End) for the updated onboarding plan and the `/frontend/README.md` in the repo for hands-on setup.
+- The "framework primer" step in the team's learning plan (React/Angular) is now optional background rather than required reading.
+- CI/CD integration (running Storybook builds, accessibility checks, and Chromatic automatically) is proposed but not yet decided — see [ADR: CI/CD Pipeline](ADR-CI-CD-Pipeline), which still needs joint QA + Full Stack sign-off.
 
-See also: [Decisions](Decisions), [Teams](Teams)
+See also: [Decisions](Decisions), [Teams](Teams), [Team-Front-End](Team-Front-End)

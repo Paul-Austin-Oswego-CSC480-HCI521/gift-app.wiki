@@ -22,7 +22,18 @@ Since Open Liberty was created by IBM, many enterprise teams using Open Liberty 
 
 * Carbon is IBM's open-source design system.
 * It is extremely well-documented and provides ready-to-use UI components (buttons, navbars, data tables) that look highly professional.
-* It has native implementations for React, Angular, Vue, and Svelte, making it an excellent UI toolkit to use on top of our chosen framework.
+* It has native implementations for **React, Angular, Vue, and Svelte**, making it an excellent UI toolkit to use on top of a chosen framework.
+* It also has its own **official Web Components implementation** (`@carbon/web-components`, built on [Lit](https://lit.dev/)), which is framework-free — it works directly on top of option 4 below (Plain web components) instead of requiring React/Angular/Vue/Svelte at all.
 
-**Recommendation:**
+### 4. Plain web components
+
+Discussed informally in the front-end channel as a lighter-weight alternative that's closer to HTML but still component-based: [Custom Elements](https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements), Shadow DOM, and `<template>` — no framework runtime, no build-step-mandatory component model. This is the option Carbon's Web Components implementation is built on top of.
+
+**Decision (2026-09-04):** the team went with **Carbon via its Web Components implementation** — see [ADR: Frontend Framework](ADR-Frontend-Framework) for the full reasoning. It combines the smaller learning curve of option 4 (no framework mental model to learn) with the accessibility/design-token/theming benefits of option 3, without having to pick React/Angular first. The original "React + Carbon" recommendation below is kept for context (per our ADR convention of not deleting discarded options) but is no longer what we're building.
+
+<details>
+<summary>Original recommendation (superseded)</summary>
+
 The most modern, highly documented approach, is to build a **React** using the **Carbon Design System** and have it fetch data from our Open Liberty REST APIs.
+
+</details>

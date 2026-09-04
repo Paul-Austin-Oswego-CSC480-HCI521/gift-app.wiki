@@ -16,7 +16,7 @@ From the "Building Cloud-Native Java Applications with Open Liberty" class sessi
 
 ## What might go here
 
-- API/endpoint documentation (JAX-RS resources, request/response shapes)
+- API/endpoint documentation (JAX-RS resources, request/response shapes). Frontend has written up what they expect from the backend (CORS for local dev, JWT header convention, env var conventions) at `/frontend/docs/api-expectations.md` in the repo — worth a read as you stand up services, and it's meant to be updated/corrected as real endpoints land, not treated as final.
 - Data model / schema notes
 - Open Liberty `server.xml` setup and local dev environment instructions (`mvn liberty:dev`)
 - Decisions and conventions specific to backend code (see also [Decisions](Decisions) for project-wide ADRs like [ADR: Database](ADR-Database) and [ADR: Deployment Target](ADR-Deployment-Target))
