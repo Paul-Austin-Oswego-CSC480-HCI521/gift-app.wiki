@@ -6,6 +6,11 @@ Right now this page is the team's **onboarding learning plan** — everyone on F
 
 Team roster: [Teams](Teams). Where we're headed architecture-wise: [ADR: Frontend Framework](ADR-Frontend-Framework) and [Front End UI Framework options](Front-End-UI-Framework-options) — as of early September 2026 the team is leaning toward **Web Components**, possibly paired with the **Carbon Design System**, but nothing's locked in yet. This plan is written to be useful either way.
 
+## Team tools
+
+- [Notion: Full Stack Project Hub](https://app.notion.com/p/Full-Stack-Project-Hub-CSC480-HCI521-90ee3060b87b4de295b6804813933d3f?source=copy_link) — project hub for planning and docs.
+- [Trello: Full Stack Team board](https://trello.com/b/yQszdwPd/full-stack-team) — task/board tracking.
+
 ## Required reading — before you start coding
 
 Budget: **3 days or less**, roughly 2-3 hours/day. Do these in order — each one assumes the last.
