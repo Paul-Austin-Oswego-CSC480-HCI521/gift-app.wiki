@@ -2,6 +2,20 @@
 
 `main` is protected. Nobody pushes directly to it. All changes land through a pull request.
 
+## How main is protected
+
+This is enforced with a GitHub repository ruleset named "Protect main" (Settings > Rulesets), rather than classic branch protection. Rulesets were chosen because they're the option that can, if we need it later, require review from multiple distinct CODEOWNERS groups on the same PR (see the gatekeeper note in [CODEOWNERS](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/OZ-CSC-480-HCI-521-Fall-2026-Public/blob/main/.github/CODEOWNERS) for why that gap currently isn't fully automatic).
+
+Current rule set on `main`:
+
+- Pull request required before merging, with at least 1 approving review.
+- Review from Code Owners required, so the reviewers CODEOWNERS assigns actually have to approve, not just get auto-requested.
+- Force pushes to `main` are blocked.
+- Deletion of `main` is blocked.
+- Status checks, and the "require branches to be up to date before merging" option, are intentionally not enabled yet. GitHub only applies the up-to-date requirement once at least one status check exists, and we don't have CI wired up yet (see the [CI/CD Pipeline ADR](ADR-CI-CD-Pipeline)). Once QA and Full Stack land on a CI/CD approach and there are real status checks, come back and turn both of these on.
+
+The GitHub admin can adjust this under Settings > Rulesets > Protect main.
+
 ## Branching
 
 - Create a feature branch off `main` for each unit of work. Naming convention: TBD with the team, for example `feature/short-description` or `issue-###-short-description`.
