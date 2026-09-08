@@ -17,6 +17,7 @@
 - [Team Workflow](Team-Workflow)
 - [GitHub Education and Copilot](GitHub-Education-and-Copilot)
 - [Figma Team](Figma-Team)
+- [Carbon Design System in Figma](Carbon-Design-System-in-Figma)
 
 **Contributing**
 - [Branching and Pull Requests](Branching-and-Pull-Requests)

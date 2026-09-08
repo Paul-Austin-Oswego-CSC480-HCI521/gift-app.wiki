@@ -9,11 +9,15 @@
 - Accessibility review notes and checklists
 - Notes from the "testing" and "Figma" working groups within Usability (see the note on naming in [Figma Team](Figma-Team)) — see [Usability Team: Testing Group](https://docs.google.com/document/d/1QllEXQ3Sdm8qBGvUSgALTICQnUAUhbK6QvPvwGZo0hU/edit?usp=sharing) in the team Drive folder
 
+## Design system and accessibility
+
+Wireframes and prototypes should be built with the **IBM Carbon Design System** components available in our shared Figma file, not hand-drawn from scratch — see [Carbon Design System in Figma](Carbon-Design-System-in-Figma) for what a design system is, why we use one, and how it keeps accessibility (contrast, focus states, semantics) correct by default. This is also what keeps handoff to the Front-End team smooth, since our code is built on the same Carbon components (see [ADR: Frontend Framework](ADR-Frontend-Framework)).
+
 ## Team roster
 
 See [Teams](Teams) for the current roster and lead.
 
-See also: [Teams](Teams), [Team Workflow](Team-Workflow), [Figma Team](Figma-Team), [About](About)
+See also: [Teams](Teams), [Team Workflow](Team-Workflow), [Figma Team](Figma-Team), [Carbon Design System in Figma](Carbon-Design-System-in-Figma), [About](About)
 
 ---
 *Usability team: replace this page with your own documentation whenever you're ready.*

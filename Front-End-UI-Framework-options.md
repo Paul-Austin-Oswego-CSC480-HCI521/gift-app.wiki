@@ -24,6 +24,7 @@ Since Open Liberty was created by IBM, many enterprise teams using Open Liberty 
 * It is extremely well-documented and provides ready-to-use UI components (buttons, navbars, data tables) that look highly professional.
 * It has native implementations for **React, Angular, Vue, and Svelte**, making it an excellent UI toolkit to use on top of a chosen framework.
 * It also has its own **official Web Components implementation** (`@carbon/web-components`, built on [Lit](https://lit.dev/)), which is framework-free — it works directly on top of option 4 below (Plain web components) instead of requiring React/Angular/Vue/Svelte at all.
+* Carbon also ships an official **Figma library**, which the Usability team has enabled in our shared Figma file — see [Carbon Design System in Figma](Carbon-Design-System-in-Figma). Designing with the same components used in code is a big part of why this option was chosen: it keeps design-to-dev handoff and accessibility consistent across both sides.
 
 ### 4. Plain web components
 

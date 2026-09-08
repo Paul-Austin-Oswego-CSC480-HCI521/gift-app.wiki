@@ -13,8 +13,12 @@ There is also a FigJam board tracking who is on which team and who the leads are
 
 If you run into issues getting the invite to work, reach out to Shauna. She is sorting out account and access issues as they come up.
 
+## IBM Carbon Design System (Figma library)
+
+Our shared workspace has the **Carbon Design System's** Community libraries enabled, so design files can use IBM's official Carbon components, colors, and type styles directly in Figma — the same design system our frontend code is built on (see [ADR: Frontend Framework](ADR-Frontend-Framework)). See [Carbon Design System in Figma](Carbon-Design-System-in-Figma) for what a design system is, why we're using one, and how to use it in our [Usability Team Figma File](https://www.figma.com/design/JiULwRGQ4DevLzT0HPGkzA/Usability-Team-Figma-File).
+
 ## Note: "Figma team" is also a Usability sub team name
 
 Inside the Usability team, "Figma team" is also used as the name of one of two working groups. The testing team works directly with the client to run usability tests, and the Figma team builds wireframes and prototypes based on what the testing team learns. See [Teams](Teams) for how the class's teams are organized.
 
-See also: [About](About), [GitHub Education and Copilot](GitHub-Education-and-Copilot), [Teams](Teams)
+See also: [About](About), [GitHub Education and Copilot](GitHub-Education-and-Copilot), [Teams](Teams), [Carbon Design System in Figma](Carbon-Design-System-in-Figma)

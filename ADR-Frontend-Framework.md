@@ -27,7 +27,7 @@ As of early September 2026, the team had been leaning toward web components rath
 
 Reasoning:
 - **Matches the team's existing lean toward web components.** Everyone on Frontend started from HTML/CSS only. Web Components are the smaller conceptual jump from that — custom elements, templates, and the DOM APIs they already have some exposure to — versus learning a full framework's component/state model (React, Angular) from scratch at the same time as everything else.
-- **Still gets a real design system.** Carbon is WCAG-aligned out of the box, themeable via design tokens, and has a mature Figma library, which matters for accessibility (a course requirement) and for design-to-dev handoff.
+- **Still gets a real design system.** Carbon is WCAG-aligned out of the box, themeable via design tokens, and has a mature Figma library ([enabled in our shared Figma file](Carbon-Design-System-in-Figma)), which matters for accessibility (a course requirement) and for design-to-dev handoff.
 - **No dependency on a JS framework.** Removes React/Angular from the stack entirely for now; nothing here blocks adopting one later if a real need shows up.
 - **Language:** plain JavaScript to start, not TypeScript. The team is new to JavaScript itself, and `@carbon/web-components` can be consumed from plain JS without a TS build step. TypeScript can be introduced incrementally later once the team is comfortable — see [Team-Front-End](Team-Front-End).
 
@@ -38,4 +38,4 @@ Reasoning:
 - The "framework primer" step in the team's learning plan (React/Angular) is now optional background rather than required reading.
 - CI/CD integration (running Storybook builds, accessibility checks, and Chromatic automatically) is proposed but not yet decided — see [ADR: CI/CD Pipeline](ADR-CI-CD-Pipeline), which still needs joint QA + Full Stack sign-off.
 
-See also: [Decisions](Decisions), [Teams](Teams), [Team-Front-End](Team-Front-End)
+See also: [Decisions](Decisions), [Teams](Teams), [Team-Front-End](Team-Front-End), [Carbon Design System in Figma](Carbon-Design-System-in-Figma)
