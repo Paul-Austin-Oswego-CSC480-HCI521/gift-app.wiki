@@ -15,6 +15,10 @@ From Rumana Haque's (IBM) "System Verification Test (SVT) Requirements" class se
   - Use **CI/CD** so the app can be built, tested, and deployed automatically and often. See [Red Hat: What is CI/CD?](https://www.redhat.com/en/topics/devops/what-is-ci-cd) and our own [CI/CD Pipeline ADR](ADR-CI-CD-Pipeline).
 - IBM's internal example of testing taken to scale: **NEST (Never Ending System Test)** — many environments running continuously under JMeter-driven load (typically >50% CPU), deployed via GitOps (deployment YAML stored in Git) onto Kubernetes/OpenShift using the WebSphere/Open Liberty Operators. A good real-world illustration of where "testing as a first-class, automated part of the pipeline" leads. See also [SVT CI/CD Flow with GitOps](SVT-CI-CD-Flow-with-GitOps-(Student-%26-Free-Tier-Alternative)) for our student/free-tier-scaled version of this idea.
 
+## Tools
+
+- [Storybook Guide](Storybook-Guide) — how to run the frontend's Storybook locally and use it for visual review, edge-case testing (long titles, broken images, empty states), and accessibility (WCAG) checks on individual UI components, without needing a full app build or real account data.
+
 ## What might go here
 
 - Test plan(s) and test case docs — see [QA Testing Approach Plan](https://docs.google.com/document/d/1lks64KSNuygsYSEM7cMamHXcjohca9E-lxBUkJ7M6Vc/edit?usp=sharing) in the team Drive folder
@@ -32,4 +36,4 @@ From Rumana Haque's (IBM) "System Verification Test (SVT) Requirements" class se
 
 See [Teams](Teams) for the current roster and lead.
 
-See also: [Teams](Teams), [Team Workflow](Team-Workflow), [About](About), [ADR: CI/CD Pipeline](ADR-CI-CD-Pipeline)
+See also: [Teams](Teams), [Team Workflow](Team-Workflow), [About](About), [ADR: CI/CD Pipeline](ADR-CI-CD-Pipeline), [Storybook Guide](Storybook-Guide)
