@@ -36,6 +36,7 @@ Keep these open once you're actually building. Not meant to be read front-to-bac
 - [Carbon Design System components](https://carbondesignsystem.com/components/overview/) — component-by-component docs, including the Web Components implementation (`@carbon/web-components`).
 - [Lit docs](https://lit.dev/) — the small library Carbon's Web Components are built on; useful once you're customizing beyond what Carbon ships out of the box.
 - `/frontend/docs/carbon-conventions.md` in the repo (once it exists) — our team-specific usage conventions.
+- [Storybook Guide](Storybook-Guide) — how to run and use Storybook to view/test components in isolation, without wiring up the backend.
 
 **Optional background: if we ever revisit a framework**
 - [React docs](https://react.dev/) / [Angular docs](https://angular.dev/) — official references.
@@ -61,4 +62,4 @@ Keep these open once you're actually building. Not meant to be read front-to-bac
 
 Add anything team-specific here as we go: setup instructions, coding conventions, useful snippets, decisions made in `#full-stack` that are worth keeping. Once we're further along, this section will probably grow into its own set of sub-pages.
 
-See also: [Teams](Teams), [Team Workflow](Team-Workflow), [ADR: Frontend Framework](ADR-Frontend-Framework), [GitHub Education and Copilot](GitHub-Education-and-Copilot)
+See also: [Teams](Teams), [Team Workflow](Team-Workflow), [ADR: Frontend Framework](ADR-Frontend-Framework), [GitHub Education and Copilot](GitHub-Education-and-Copilot), [Storybook Guide](Storybook-Guide)
