@@ -19,6 +19,9 @@
 - [Figma Team](Figma-Team)
 - [Carbon Design System in Figma](Carbon-Design-System-in-Figma)
 
+**Guides**
+- [Storybook Guide](Storybook-Guide)
+
 **Contributing**
 - [Branching and Pull Requests](Branching-and-Pull-Requests)
 
