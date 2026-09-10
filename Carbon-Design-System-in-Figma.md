@@ -35,6 +35,10 @@ Once enabled, Carbon's components, color styles, and type styles show up in the 
 - **Name frames/layers after the Carbon component** where possible (e.g. "Primary Button," "Data Table"). It makes it obvious to engineering which real component a design element maps to when they build it in code.
 - **When in doubt, check the real component docs**, not just the Figma layer: [carbondesignsystem.com/components](https://carbondesignsystem.com/components/overview/). It documents variants, states, and accessibility notes that don't always show up on the canvas.
 
+## Demo of using it in a Figma File 
+
+Shauna recorded [a tutorial](https://us06web.zoom.us/rec/share/jWVtcRZELkGZICmYLkAbUGRNOTihoYl6OiZelJeHYzE1gJxNdJYrQMXi1a7Jxazw.PUgwpXzFJZU5E1Pk) and has posted it to Zoom.
+
 ## References
 
 - [Carbon Design System](https://carbondesignsystem.com/) — the design system itself.
