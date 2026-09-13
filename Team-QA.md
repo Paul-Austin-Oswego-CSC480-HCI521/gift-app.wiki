@@ -21,7 +21,7 @@ From Rumana Haque's (IBM) "System Verification Test (SVT) Requirements" class se
 
 ## What might go here
 
-- Test plan(s) and test case docs — see [QA Testing Approach Plan](https://docs.google.com/document/d/1lks64KSNuygsYSEM7cMamHXcjohca9E-lxBUkJ7M6Vc/edit?usp=sharing) in the team Drive folder
+- Test plan(s) and test case docs — see [QA Testing Approach Plan](https://docs.google.com/document/d/17dIsaTujgim15fS9dW5rAHt73jJCjBN89BLi-Kgtl4Y/edit?usp=sharing) in the team Drive folder
 - Bug tracking / triage process and severity definitions
 - QA/audit logging notes
 - CI test-run results or links to test dashboards, once [CI/CD](ADR-CI-CD-Pipeline) is set up
