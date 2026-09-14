@@ -27,11 +27,13 @@
 
 **Decisions (ADRs)**
 - [Decisions](Decisions)
-- [ADR: Frontend Framework](ADR-Frontend-Framework)
-  - [Front End UI Framework options](Front-End-UI-Framework-options)
-- [ADR: CI/CD Pipeline](ADR-CI-CD-Pipeline)
-  - [SVT CI/CD Flow with GitOps](SVT-CI-CD-Flow-with-GitOps-(Student-%26-Free-Tier-Alternative))
-  - [Frontend CI Proposal](Frontend-CI-Proposal)
-- [ADR: Database](ADR-Database)
-- [ADR: Deployment Target](ADR-Deployment-Target)
-- [ADR: App Name](ADR-App-Name)
+- **Decided**
+  - [ADR-001: Frontend Framework](ADR-Frontend-Framework)
+    - [Front End UI Framework options](Front-End-UI-Framework-options)
+  - [ADR-003: Database](ADR-Database)
+- **Proposed**
+  - [ADR-002: CI/CD Pipeline](ADR-CI-CD-Pipeline)
+    - [SVT CI/CD Flow with GitOps](SVT-CI-CD-Flow-with-GitOps-(Student-%26-Free-Tier-Alternative))
+    - [Frontend CI Proposal](Frontend-CI-Proposal)
+  - [ADR-004: Deployment Target](ADR-Deployment-Target)
+  - [ADR-005: App Name](ADR-App-Name)

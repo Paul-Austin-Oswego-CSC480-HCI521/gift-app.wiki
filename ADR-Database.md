@@ -1,4 +1,4 @@
-# ADR: Database
+# ADR-003: Database
 
 Parent page: [Decisions](Decisions)
 

@@ -1,4 +1,4 @@
-# ADR: Frontend Framework
+# ADR-001: Frontend Framework
 
 Parent page: [Decisions](Decisions)
 

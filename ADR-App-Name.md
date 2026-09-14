@@ -1,4 +1,4 @@
-# ADR: App Name
+# ADR-005: App Name
 
 Parent page: [Decisions](Decisions)
 

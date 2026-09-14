@@ -1,4 +1,4 @@
-# ADR: CI/CD Pipeline
+# ADR-002: CI/CD Pipeline
 
 Parent page: [Decisions](Decisions)
 

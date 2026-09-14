@@ -1,4 +1,4 @@
-# ADR: Deployment Target
+# ADR-004: Deployment Target
 
 Parent page: [Decisions](Decisions)
 
