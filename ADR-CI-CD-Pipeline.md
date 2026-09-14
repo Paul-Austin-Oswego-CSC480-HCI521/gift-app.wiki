@@ -18,6 +18,8 @@ That page is a **list of ideas for what's available at no cost**, based on the S
 
 Frontend-specific input for this discussion: [Frontend CI Proposal](Frontend-CI-Proposal) — Storybook build + accessibility check + Chromatic visual regression, ready to wire in once this ADR is decided.
 
+The frontend proposal includes a Chromatic cost and capability analysis. In particular, Chromatic's current free plan is listed as having 5,000 billed snapshots per month with no credit card required, but the team must confirm whether live versioned Storybook hosting is included for the account. Visual regression testing and per-PR live Storybook hosting are separate requirements: GitHub Pages can provide the shared Storybook for `main`, while a preview host such as Netlify may be needed for stable branch-specific URLs.
+
 ## Decision
 
 Not yet made. QA and Full Stack should record the decision here once it's settled, along with the reasoning.
