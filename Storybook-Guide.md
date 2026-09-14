@@ -1,5 +1,8 @@
 # Storybook Guide
 
+## [gift-app storybook](https://paul-austin-oswego-csc480-hci521.github.io/gift-app/ )
+Our live story is continuously deployed via github pages to https://paul-austin-oswego-csc480-hci521.github.io/gift-app/ 
+
 A beginner-friendly introduction to Storybook for the gift-app frontend, written for full-stack and QA folks who haven't used it before, not just frontend specialists.
 
 ## What is Storybook, and why do we have it?
