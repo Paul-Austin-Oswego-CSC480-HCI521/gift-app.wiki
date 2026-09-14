@@ -2,15 +2,15 @@
 
 Parent page: [Decisions](Decisions)
 
-**Status:** Proposed. Local PostgreSQL scaffolding exists; the long-term cloud database is not decided.
+**Status:** Decided (2026-09-14). Neon hosted PostgreSQL is the current cloud database.
 
 ## Context
 
-The application needs somewhere to persist gift lists, wishlists, user preferences, and gift history. The backend has started scaffolding this integration with PostgreSQL locally: the Open Liberty configuration enables JDBC, defines the `jdbc/giftapp` data source, and the current database test reads from a `users` table. This gives the team a concrete relational database and SQL shape to develop against, but it is not the final hosting decision.
+The application needs somewhere to persist gift lists, wishlists, user preferences, and gift history. The backend started by scaffolding this integration with PostgreSQL locally: the Open Liberty configuration enables JDBC, defines the `jdbc/giftapp` data source, and the current database test reads from a `users` table.
 
-The intended next step is to migrate this PostgreSQL-based setup to a cloud-hosted PostgreSQL-compatible service without requiring a database technology rewrite. The migration should preserve the relational schema and SQL behavior as much as practical, while allowing the backend to switch connection details through deployment configuration and secrets.
+The next step was to migrate this PostgreSQL-based setup to a cloud-hosted PostgreSQL-compatible service without requiring a database technology rewrite. The migration preserves the relational schema and SQL behavior while allowing the backend to switch connection details through deployment configuration and secrets.
 
-The eventual choice must be free for this student project for its expected lifetime, work with Open Liberty/JDBC, support TLS and environment-managed credentials, preserve data across restarts, and support the application's security and audit requirements. A local development database is not evidence that a production provider has been chosen.
+The selected service must be free for this student project for its expected lifetime, work with Open Liberty/JDBC, support TLS and environment-managed credentials, preserve data across restarts, and support the application's security and audit requirements.
 
 ## Options considered
 
@@ -55,10 +55,22 @@ The local PostgreSQL setup is useful for scaffolding and development, but it doe
 
 ## Decision
 
-Not yet made. Full Stack should select a cloud-hosted PostgreSQL-compatible provider and record it here once it is tested with the deployed Open Liberty backend. The decision should include the free-tier terms, migration results from the local PostgreSQL schema, limits, credentials strategy, TLS/network configuration, backup plan, and exit plan. Until then, local PostgreSQL remains the development foundation.
+Use **Neon hosted PostgreSQL** as the cloud database for the project.
+
+The Open Liberty `jdbc/giftapp` data source now targets Neon's PostgreSQL pooler over SSL. The database password is supplied through the `POSTGRES_PASSWORD` environment variable rather than committed to source control.
+
+### Rationale
+
+- **Compatible migration from local scaffolding:** Neon is PostgreSQL, so the existing relational schema, SQL, PostgreSQL JDBC driver, and Open Liberty data source configuration continue to work without a database-technology rewrite.
+- **Low operational overhead:** Neon provides the hosted PostgreSQL service, avoiding the patching, disk management, backup operations, and availability work required by self-hosting PostgreSQL on a VM.
+- **Fits the student-project budget:** Neon's free tier makes a small development/course deployment possible without requiring the team to operate paid infrastructure. Usage and quota limits must be monitored throughout the project.
+- **Secure connection model:** Neon supports encrypted PostgreSQL connections. The backend configuration uses `sslmode="require"`, and the database password remains an environment-managed secret.
+- **Keeps the architecture decoupled:** The frontend continues to call Open Liberty over REST; only the backend database connection changes. This supports the planned future deployment of the backend without coupling browser code to database credentials or provider details.
+
+The team should confirm the Neon free tier, project activity/suspension behavior, storage and compute quotas, connection limits, backup/recovery expectations, and export path before final delivery. Revisit this ADR if those limits no longer fit the project's needs.
 
 ## Consequences
 
-The local PostgreSQL setup gives the backend a concrete JDBC/data-source target during development and reduces migration risk for a hosted PostgreSQL target. The eventual cloud choice will add provider-specific concerns such as TLS, network access, secrets, connection pooling, backups, free-tier expiration or quotas, and data durability. A provider change should not force frontend changes because the frontend communicates with the backend through REST.
+The local PostgreSQL setup remains useful for development and the Neon migration preserves its JDBC/data-source model. The hosted service adds provider-specific responsibilities: protect credentials, enforce TLS, monitor connection and free-tier quotas, document schema migrations, and maintain a backup/export and recovery plan. A future provider change should not force frontend changes because the frontend communicates with the backend through REST.
 
 See also: [Decisions](Decisions), [ADR: CI/CD Pipeline](ADR-CI-CD-Pipeline)
