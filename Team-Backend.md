@@ -1,6 +1,16 @@
-# Backend Team
+# Backend / Full Stack Team
 
-Top-level home for the Backend (Full Stack) team's own documentation. Import your own docs, API references, and setup notes here as you produce them.
+Top-level home for the Backend (Full Stack) team's own documentation. Import your own docs, API references, and setup notes here as you produce them. The repository currently contains a separate Open Liberty/Maven backend and a Vite/Storybook frontend; they communicate over REST rather than being one combined Maven web application.
+
+## Current project state
+
+- The backend uses Open Liberty, MicroProfile/JAX-RS patterns, Maven, and Java 21 as required by the project README.
+- Current backend source and configuration live under `src/main/java/edu/oswego/csc480/rest/`, `src/main/liberty/config/`, and `src/main/resources/`.
+- `mvn liberty:dev` starts the backend locally, normally at `http://localhost:9080`.
+- The repository includes a Dockerfile for packaging the backend into an Open Liberty container image.
+- The frontend lives in `/frontend/` as a separate Node/Vite project and calls the backend through the configurable `VITE_API_BASE_URL` value.
+- The current database work is local/development-oriented PostgreSQL setup. The deployed frontend is not yet connected to a production Open Liberty backend and database.
+- Storybook is currently built by GitHub Actions and hosted on GitHub Pages; the frontend application is hosted on Netlify. These are interim deployment choices, not the final full-stack hosting decision. See [ADR: Deployment Target](ADR-Deployment-Target).
 
 ## Class materials: building with Open Liberty
 
@@ -14,6 +24,16 @@ From the "Building Cloud-Native Java Applications with Open Liberty" class sessi
 - **REST / JAX-RS** is how services talk to each other over HTTP — POST/GET/PUT/DELETE mapping to create/read/update/delete. JAX-RS is the Java API Open Liberty implements for writing and calling RESTful services; this is also how the front end fetches/updates data from us (see [ADR: Frontend Framework](ADR-Frontend-Framework) and the Open Liberty guides linked there).
 - A hands-on starter/reference app that walks through all of the above: [microprofile-starter](https://github.com/ayoho/microprofile-starter) (from the IBM presenter) — worth working through before writing our own services.
 
+## Local backend setup
+
+From the repository root:
+
+```bash
+mvn liberty:dev
+```
+
+For the local PostgreSQL-backed setup, start PostgreSQL, create the `giftapp` database and the required development tables, and provide the password through `POSTGRES_PASSWORD`. The exact schema and connection settings must stay aligned with `src/main/liberty/config/server.xml` and the backend code. The root README is the source of truth for the current local database instructions.
+
 ## What might go here
 
 - API/endpoint documentation (JAX-RS resources, request/response shapes). Frontend has written up what they expect from the backend (CORS for local dev, JWT header convention, env var conventions) at `/frontend/docs/api-expectations.md` in the repo — worth a read as you stand up services, and it's meant to be updated/corrected as real endpoints land, not treated as final.
@@ -21,6 +41,7 @@ From the "Building Cloud-Native Java Applications with Open Liberty" class sessi
 - Open Liberty `server.xml` setup and local dev environment instructions (`mvn liberty:dev`)
 - Decisions and conventions specific to backend code (see also [Decisions](Decisions) for project-wide ADRs like [ADR: Database](ADR-Database) and [ADR: Deployment Target](ADR-Deployment-Target))
 - Testing notes that are backend-specific (coordinate with [QA](Team-QA))
+- Production API, CORS, JWT, database, and deployment configuration once those decisions are finalized
 
 ## Git/GitHub practice
 

@@ -2,9 +2,9 @@
 
 Top-level home for the Front-End team's own documentation. As we build out real docs (component conventions, setup notes, code review checklists, etc.), add them here or as sub-pages linked from this one.
 
-Right now this page is the team's **onboarding learning plan** — everyone on Front-End has worked with HTML/CSS before, but not with a JS framework or a component-based design system. This plan gets you from "comfortable with HTML/CSS" to "ready to write our actual front end" as fast as reasonably possible.
+Right now this page is the team's **onboarding and working guide** — everyone on Front-End has worked with HTML/CSS before, but not with a JS framework or a component-based design system. The working frontend now lives in `/frontend/`; this page covers the architecture and coordination context, while the repository README covers exact commands.
 
-Team roster: [Teams](Teams). Where we're headed architecture-wise: **decided (2026-09-04)** — we're building with the **Carbon Design System's Web Components implementation** (`@carbon/web-components`), plain JavaScript to start. See [ADR: Frontend Framework](ADR-Frontend-Framework) and [Front End UI Framework options](Front-End-UI-Framework-options) for the full reasoning. Once `/frontend/` exists in the repo, see its `README.md` there for hands-on setup steps — this page stays focused on background/learning.
+Team roster: [Teams](Teams). Frontend architecture is **decided (2026-09-04)** — we're building a decoupled Vite single-page app with the **Carbon Design System's Web Components implementation** (`@carbon/web-components`) and plain JavaScript. See [ADR: Frontend Framework](ADR-Frontend-Framework) and [Front End UI Framework options](Front-End-UI-Framework-options) for the full reasoning. See [`frontend/README.md`](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/blob/main/frontend/README.md) for hands-on setup and commands.
 
 ## Team tools
 
@@ -23,7 +23,7 @@ Budget: **3 days or less**, roughly 2-3 hours/day. Do these in order — each on
 
 3. **Design systems basics (Day 2, ~1 hr).** Skim the [Carbon Design System "Get started" guide](https://carbondesignsystem.com/) and browse a few components in its library, specifically the **Web Components** implementation — that's what we're building with. You don't need to build anything yet — just get a feel for what "using a design system" means day-to-day: importing pre-built components, theming via tokens, and following documented usage patterns instead of hand-rolling every button and form field. See [Carbon Design System in Figma](Carbon-Design-System-in-Figma) for the design-side view of the same system — designs built from Carbon's Figma components map directly to the Carbon Web Components you'll use in code.
 
-4. **Read the decision doc (30 min).** Read [ADR: Frontend Framework](ADR-Frontend-Framework) and [Front End UI Framework options](Front-End-UI-Framework-options) so you understand why we landed here, then head to `/frontend/README.md` in the repo for hands-on setup.
+4. **Read the decision doc (30 min).** Read [ADR: Frontend Framework](ADR-Frontend-Framework) and [Front End UI Framework options](Front-End-UI-Framework-options) so you understand why we landed here, then follow [`frontend/README.md`](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/blob/main/frontend/README.md) for hands-on setup.
 
 **Optional / background (not required):** the team briefly considered React or Angular before settling on Carbon's Web Components. If you're curious how the backend would hand data to a framework-based front end instead, [Scrimba's free React path](https://scrimba.com/github-education) (via the Student Pack) plus Open Liberty's official [Consuming a RESTful web service with ReactJS](https://openliberty.io/guides/rest-client-reactjs.html) guide are still good reads — just not required for this project.
 
@@ -35,7 +35,7 @@ Keep these open once you're actually building. Not meant to be read front-to-bac
 - [MDN: Web Components](https://developer.mozilla.org/en-US/docs/Web/API/Web_Components) — the canonical reference for Custom Elements, Shadow DOM, and HTML templates.
 - [Carbon Design System components](https://carbondesignsystem.com/components/overview/) — component-by-component docs, including the Web Components implementation (`@carbon/web-components`).
 - [Lit docs](https://lit.dev/) — the small library Carbon's Web Components are built on; useful once you're customizing beyond what Carbon ships out of the box.
-- `/frontend/docs/carbon-conventions.md` in the repo (once it exists) — our team-specific usage conventions.
+- [`frontend/docs/carbon-conventions.md`](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/blob/main/frontend/docs/carbon-conventions.md) — our team-specific usage conventions.
 - [Storybook Guide](Storybook-Guide) — how to run and use Storybook to view/test components in isolation, without wiring up the backend.
 
 **Optional background: if we ever revisit a framework**
@@ -56,10 +56,17 @@ Keep these open once you're actually building. Not meant to be read front-to-bac
 
 ## Coordinating with Backend
 
-`/frontend/docs/api-expectations.md` in the repo documents what the frontend expects from the Open Liberty backend (CORS for local dev, JWT header convention, env var conventions). It's expectations for Backend (led by Andrew's work standing up Open Liberty) to build against, not a finalized contract — keep it updated as real endpoints land. Wiring up an actual working connection between `/frontend/` and the backend is a follow-up task once both sides have a first PR merged, not something to block on now.
+[`frontend/docs/api-expectations.md`](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/blob/main/frontend/docs/api-expectations.md) documents what the frontend expects from the Open Liberty backend: local CORS, the `VITE_API_BASE_URL` environment variable, JSON REST responses, and the `Authorization: Bearer <token>` convention. It remains an expectations document rather than a finalized API contract. The frontend and backend are separate applications, and the database/API connection is still being wired up; update this document as real endpoints and authentication flows land.
+
+## Current project state
+
+- The app runs locally with `npm run dev` from `frontend/` on Vite's default port `5173`.
+- Storybook runs with `npm run storybook` on port `6006`; use `npm run build-storybook` for the static build.
+- Storybook is currently deployed to GitHub Pages by GitHub Actions, while the Vite frontend is deployed to Netlify. These are interim hosting choices; see [ADR: Deployment Target](ADR-Deployment-Target).
+- The frontend does not require Maven, Java, Open Liberty, or the database to run its component development tools.
 
 ## Team notes
 
-Add anything team-specific here as we go: setup instructions, coding conventions, useful snippets, decisions made in `#full-stack` that are worth keeping. Once we're further along, this section will probably grow into its own set of sub-pages.
+Add anything team-specific here as we go: setup instructions, coding conventions, useful snippets, decisions made in `#full-stack` that are worth keeping. Keep exact setup commands and environment-variable details in the repository's frontend README and docs so they can be tested with the code.
 
 See also: [Teams](Teams), [Team Workflow](Team-Workflow), [ADR: Frontend Framework](ADR-Frontend-Framework), [GitHub Education and Copilot](GitHub-Education-and-Copilot), [Storybook Guide](Storybook-Guide)
