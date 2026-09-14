@@ -50,6 +50,43 @@ This starts a local dev server (Storybook will tell you the URL in the terminal,
 
 > If `npm run storybook` doesn't work, check the `"scripts"` section of `frontend/package.json`, the exact command name can vary by project setup.
 
+## Building and deploying Storybook
+
+The repository includes a static Storybook build command:
+
+```
+npm run build-storybook
+```
+
+Run it from `frontend/`. The generated site is written to `frontend/storybook-static/`. This output directory is temporary and should not be committed.
+
+Storybook is deployed to GitHub Pages by the workflow at [`.github/workflows/storybook-pages.yml`](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/blob/main/.github/workflows/storybook-pages.yml). The workflow:
+
+- installs dependencies with `npm ci` using `frontend/package-lock.json`;
+- runs `npm run build-storybook` from `frontend/`;
+- uploads `frontend/storybook-static` as the Pages artifact; and
+- deploys the artifact with the official GitHub Pages actions.
+
+### GitHub Pages setup
+
+The repository administrator must enable Pages once:
+
+1. Open the repository on GitHub and go to **Settings → Pages**.
+2. Set **Source** to **GitHub Actions**.
+3. Open the **Actions** tab and select **Deploy Storybook to GitHub Pages** to view the build and deployment status.
+
+The published URL appears in the workflow summary and under **Settings → Pages**, usually in this form:
+
+```
+https://<owner>.github.io/<repository>/
+```
+
+### Branches and pull requests
+
+The workflow runs on pushes to both `feature/ui-start` and `main`, and it can also be started manually with **Actions → Deploy Storybook to GitHub Pages → Run workflow**. A push to `feature/ui-start` is useful for testing the setup before merging the frontend work. After the pull request is merged, pushes to `main` keep the published Storybook current.
+
+GitHub Pages has one published site per repository. A deployment from a feature branch can replace the currently published Storybook while it is being tested, so confirm the branch and workflow run before sharing the Pages URL. The workflow itself should be merged into `main` for the long-term deployment configuration to remain available on the default branch.
+
 ## Finding your way around the Storybook UI
 
 When it opens, you'll see three main areas:
