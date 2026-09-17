@@ -21,6 +21,7 @@
 
 **Guides**
 - [Storybook Guide](Storybook-Guide)
+- [Microsoft Clarity for unmoderated usability testing](Microsoft-Clarity-Unmoderated-Testing)
 
 **Contributing**
 - [Branching and Pull Requests](Branching-and-Pull-Requests)
