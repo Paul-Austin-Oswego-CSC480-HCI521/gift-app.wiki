@@ -6,16 +6,16 @@ Parent page: [ADR: CI/CD Pipeline](ADR-CI-CD-Pipeline)
 
 ## What this is
 
-Frontend (`/frontend/`) now has local tooling — Storybook and an accessibility test runner — plus a visual regression candidate under evaluation, that's ready to be wired into CI whenever QA and Full Stack agree on a CI/CD approach. This page proposes what that could look like for the frontend specifically, as one input into that larger decision (alongside QA's own SVT/backend testing needs — see [SVT CI CD Flow with GitOps](SVT-CI-CD-Flow-with-GitOps-(Student-%26-Free-Tier-Alternative))).
+Frontend (`/frontend/`) has local tooling — Storybook, an accessibility test runner, and Happo visual/accessibility regression testing — wired into GitHub Actions. This page describes the frontend portion of the pipeline as input to the larger QA + Full Stack decision, alongside QA's own SVT/backend testing needs — see [SVT CI CD Flow with GitOps](SVT-CI-CD-Flow-with-GitOps-(Student-%26-Free-Tier-Alternative)).
 
 ## Proposed checks, on a PR touching `frontend/**`
 
 1. `npm ci` — clean install from the lockfile.
 2. `npm run build-storybook` — sanity build; fails if a story is broken.
 3. `npm run test:a11y` — runs every story headlessly and checks it renders and passes accessibility checks (axe-core via the Storybook a11y addon).
-4. A visual regression publish step (Chromatic or Happo — see comparison below) — publishes the build for visual review; needs a project token stored as a repo secret.
+4. Happo visual and accessibility regression testing — runs against the Storybook integration and needs `HAPPO_API_KEY` and `HAPPO_API_SECRET` stored as repository secrets.
 
-The first three already work locally today (verified as part of the `/frontend/` scaffold) — this is "wrap the existing scripts in a workflow," not new tooling to build. The fourth is still being evaluated (see below) before anything is wired in as the standing tool.
+The first three work locally today, and Happo is now wired into `.github/workflows/happo.yml`. The workflow runs on pushes to `main` and pull requests targeting `main`. The repository's current implementation uses GitHub Actions, but the repository-wide CI/CD decision remains open pending QA and Full Stack review.
 
 ## Visual regression: Chromatic vs. Happo
 
@@ -44,11 +44,11 @@ Both tools take Storybook's existing build and turn it into a snapshot-based vis
 
 ### Team preference: Happo
 
-The frontend team's stated preference is **Happo**, on ease-of-use grounds rather than cost (the free tiers are a wash): Happo's reviewer UI was found more approachable for people with zero prior experience with components or visual regression testing, whereas Chromatic's interface was seen as more confusing to newcomers. Given most of the team is starting from zero on components and TDD, lowering the learning curve for the *review* step outweighs Chromatic's head start of already being scaffolded in `package.json` (a one-time swap, not a recurring cost).
+The frontend team's stated preference is **Happo**, on ease-of-use grounds rather than cost (the free tiers are a wash): Happo's reviewer UI was found more approachable for people with zero prior experience with components or visual regression testing, whereas Chromatic's interface was seen as more confusing to newcomers. Given most of the team is starting from zero on components and TDD, lowering the learning curve for the *review* step outweighs Chromatic's head start of already being scaffolded in `package.json` (a one-time swap, not a recurring cost). Happo is now the implemented frontend option, subject to QA's review of the complete pipeline.
 
 ### Suggested evaluation
 
-Adopt Happo for visual (and accessibility) regression review if the free-tier limits and repository access meet the team's needs, per the preference above. Keep GitHub Pages for the shared Storybook built from `main`. If every pull request must receive a stable live Storybook URL, evaluate Netlify Deploy Previews or another preview host separately rather than assuming either tool's free plan provides that feature.
+Continue evaluating Happo for visual (and accessibility) regression review against the team's free-tier, repository-access, and reporting needs. Keep GitHub Pages for the shared Storybook built from `main`. If every pull request must receive a stable live Storybook URL, evaluate Netlify Deploy Previews or another preview host separately rather than assuming Happo provides that feature.
 
 ## Open questions for the joint QA/Full Stack discussion
 
