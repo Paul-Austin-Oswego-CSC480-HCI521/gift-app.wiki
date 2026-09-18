@@ -33,7 +33,7 @@ Reasoning:
 
 ## Consequences
 
-- Frontend code lives in `/frontend/` (already reserved in [CODEOWNERS](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/OZ-CSC-480-HCI-521-Fall-2026-Public/blob/main/.github/CODEOWNERS)), built with Vite, no framework dependency.
+- Frontend code lives in `/frontend/` (already reserved in [CODEOWNERS](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/blob/main/.github/CODEOWNERS)), built with Vite, no framework dependency.
 - [Storybook](https://storybook.js.org/) (`@storybook/web-components-vite`) is the component development/documentation environment, with [Chromatic](https://www.chromatic.com/) for visual regression testing. See [Team-Front-End](Team-Front-End) for the updated onboarding plan and the `/frontend/README.md` in the repo for hands-on setup.
 - The "framework primer" step in the team's learning plan (React/Angular) is now optional background rather than required reading.
 - CI/CD integration (running Storybook builds, accessibility checks, and Chromatic automatically) is proposed but not yet decided — see [ADR: CI/CD Pipeline](ADR-CI-CD-Pipeline), which still needs joint QA + Full Stack sign-off.

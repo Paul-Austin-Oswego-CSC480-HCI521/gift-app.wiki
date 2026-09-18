@@ -2,7 +2,7 @@
 
 Parent page: [ADR: CI/CD Pipeline](ADR-CI-CD-Pipeline)
 
-**Status:** Proposal / input to the joint QA + Full Stack CI/CD discussion. Not a decision, and does not authorize adding anything to `.github/workflows/` on its own — see [ADR: CI/CD Pipeline](ADR-CI-CD-Pipeline) and [.github/workflows/README.md](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/OZ-CSC-480-HCI-521-Fall-2026-Public/blob/main/.github/workflows/README.md) for why that needs sign-off from both teams first.
+**Status:** Proposal / input to the joint QA + Full Stack CI/CD discussion. Not a decision, and does not authorize adding anything to `.github/workflows/` on its own — see [ADR: CI/CD Pipeline](ADR-CI-CD-Pipeline) and [.github/workflows/README.md](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/blob/main/.github/workflows/README.md) for why that needs sign-off from both teams first.
 
 ## What this is
 
@@ -46,7 +46,7 @@ Use Chromatic for visual and accessibility regression results if the free-tier l
 - **Blocking or advisory?** Should these be required status checks before merge, or informational for now? [Branching and Pull Requests](Branching-and-Pull-Requests) notes that "require branches up to date" isn't enabled yet specifically because there are no status checks at all yet — adding any changes that.
 - **Secret ownership:** who manages the `CHROMATIC_PROJECT_TOKEN` repo secret (the GitHub admin, presumably, but confirm)?
 - **Composition with QA's pipeline:** how does this fit alongside whatever QA lands on for backend/SVT testing, so we end up with one coherent pipeline instead of two uncoordinated ones?
-- **Trigger scope:** run on every PR touching `frontend/**` only, or something broader/narrower? Ties into the [CODEOWNERS](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/OZ-CSC-480-HCI-521-Fall-2026-Public/blob/main/.github/CODEOWNERS) note about eventually triggering frontend review off changed visual snapshots.
+- **Trigger scope:** run on every PR touching `frontend/**` only, or something broader/narrower? Ties into the [CODEOWNERS](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/blob/main/.github/CODEOWNERS) note about eventually triggering frontend review off changed visual snapshots.
 
 ## Non-goal
 

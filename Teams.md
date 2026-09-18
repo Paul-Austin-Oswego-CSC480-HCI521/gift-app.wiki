@@ -2,7 +2,7 @@
 
 Parent page: [About](About)
 
-Roster per the team spreadsheet, early September 2026, cross-checked against the repo's Collaborators list for GitHub handles. See [CODEOWNERS](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/OZ-CSC-480-HCI-521-Fall-2026-Public/blob/main/.github/CODEOWNERS) for the full review-ownership mapping and a couple of open TODOs.
+Roster per the team spreadsheet, early September 2026, cross-checked against the repo's Collaborators list for GitHub handles. See [CODEOWNERS](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/blob/main/.github/CODEOWNERS) for the full review-ownership mapping and a couple of open TODOs.
 
 ## GitHub roles
 

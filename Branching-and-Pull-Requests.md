@@ -6,7 +6,7 @@
 
 ## How main is protected
 
-This is enforced with a GitHub repository ruleset named "Protect main" (Settings > Rulesets), rather than classic branch protection. Rulesets were chosen because they're the option that can, if we need it later, require review from multiple distinct CODEOWNERS groups on the same PR (see the gatekeeper note in [CODEOWNERS](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/OZ-CSC-480-HCI-521-Fall-2026-Public/blob/main/.github/CODEOWNERS) for why that gap currently isn't fully automatic).
+This is enforced with a GitHub repository ruleset named "Protect main" (Settings > Rulesets), rather than classic branch protection. Rulesets were chosen because they're the option that can, if we need it later, require review from multiple distinct CODEOWNERS groups on the same PR (see the gatekeeper note in [CODEOWNERS](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/blob/main/.github/CODEOWNERS) for why that gap currently isn't fully automatic).
 
 Current rule set on `main`:
 
@@ -28,8 +28,8 @@ The GitHub admin can adjust this under Settings > Rulesets > Protect main.
 
 - A pull request (PR) is how you propose merging your branch into `main`. It shows a diff of your changes, lets teammates comment and request changes, and is where CODEOWNERS review happens before anything lands. GitHub's [About pull requests](https://docs.github.com/en/pull-requests/get-started/about-pull-requests) page is a good short primer if this is new to you.
 - If you are using git town you can just enter `git town new-pull-request` in your terminal, and it will automatically sync your branch and open the pull request page in a new tab already set up.
-- Open the PR into `main` and fill out the [PR template](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/OZ-CSC-480-HCI-521-Fall-2026-Public/blob/main/.github/PULL_REQUEST_TEMPLATE.md).
-- Reviewers are auto-requested based on [CODEOWNERS](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/OZ-CSC-480-HCI-521-Fall-2026-Public/blob/main/.github/CODEOWNERS). As a starting point: frontend changes need a Frontend teammate's approval, backend/Open Liberty changes need a Backend teammate's approval, and test file changes need a QA teammate's approval. In addition, if Lin or Shauna wasn't already the approver on a Full Stack PR, one of them should approve too before merge (see the note in CODEOWNERS on why this last part isn't fully automatic).
+- Open the PR into `main` and fill out the [PR template](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/blob/main/.github/PULL_REQUEST_TEMPLATE.md).
+- Reviewers are auto-requested based on [CODEOWNERS](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/blob/main/.github/CODEOWNERS). As a starting point: frontend changes need a Frontend teammate's approval, backend/Open Liberty changes need a Backend teammate's approval, and test file changes need a QA teammate's approval. In addition, if Lin or Shauna wasn't already the approver on a Full Stack PR, one of them should approve too before merge (see the note in CODEOWNERS on why this last part isn't fully automatic).
 - CI checks, once configured, should be green before merge.
 - Want more hands-on practice? See [GitHub Skills](https://skills.github.com/) (particularly [Introduction to GitHub](https://github.com/skills/introduction-to-github)) for an interactive walkthrough, or ask in `#full-stack`/ping the GitHub admin. Happy to review your first one with you.
 
@@ -58,4 +58,4 @@ issue: this will throw a NullPointerException if the list is empty.
 
 This makes it clear to the author whether a comment is blocking, a suggestion, or just a nitpick, and cuts down on back-and-forth about what a comment actually meant.
 
-See also: [Teams](Teams), [CODEOWNERS](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/OZ-CSC-480-HCI-521-Fall-2026-Public/blob/main/.github/CODEOWNERS)
+See also: [Teams](Teams), [CODEOWNERS](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/blob/main/.github/CODEOWNERS)
