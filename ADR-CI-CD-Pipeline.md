@@ -16,9 +16,9 @@ Full write-up of free and open-source tooling options: [SVT CI CD Flow with GitO
 
 That page is a **list of ideas for what's available at no cost**, based on the SVT/GitOps architecture covered in class, not a recommendation or decision. It covers candidates for source control (already GitHub), CI server (GitHub Actions or Jenkins), artifact registry (GitHub Packages), load testing (JMeter), browser testing (BrowserStack via Student Pack), a database option, GitOps agent (Argo CD), and a deployment target.
 
-Frontend-specific input for this discussion: [Frontend CI Proposal](Frontend-CI-Proposal) — Storybook build + accessibility check + Chromatic visual regression, ready to wire in once this ADR is decided.
+Frontend-specific input for this discussion: [Frontend CI Proposal](Frontend-CI-Proposal) — Storybook build + accessibility check + a visual regression review step, ready to wire in once this ADR is decided.
 
-The frontend proposal includes a Chromatic cost and capability analysis. In particular, Chromatic's current free plan is listed as having 5,000 billed snapshots per month with no credit card required, but the team must confirm whether live versioned Storybook hosting is included for the account. Visual regression testing and per-PR live Storybook hosting are separate requirements.
+The frontend proposal includes a Chromatic vs. Happo cost and capability comparison. Both free plans came out effectively tied (5,000 billed snapshots per month, no credit card required), so the frontend team's stated preference is Happo, on ease-of-use grounds for a team with no prior component/visual-regression experience — see the proposal for the full comparison. The team must still confirm whether live versioned Storybook hosting is included for the chosen account. Visual regression testing and per-PR live Storybook hosting are separate requirements.
 
 ## Current interim setup
 
