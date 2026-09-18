@@ -27,6 +27,10 @@ From Rumana Haque's (IBM) "System Verification Test (SVT) Requirements" class se
 - CI test-run results or links to test dashboards, once [CI/CD](ADR-CI-CD-Pipeline) is set up
 - Coordination notes with Full Stack ([Frontend](Team-Front-End), [Backend](Team-Backend)) on what's testable each sprint
 
+## Reviewing pull requests
+
+Manual QA review happens against a live Netlify deploy preview of a pull request, not just the finished app. See [Reviewing Pull Requests](Reviewing-Pull-Requests) for how to find a PR, open its preview, try it out, and leave feedback (via GitHub or the Netlify feedback drawer) using approve / request changes / comment.
+
 ## Git/GitHub practice
 
 - [GitHub Skills: Introduction to GitHub](https://github.com/skills/introduction-to-github) — interactive, hands-on, ties into how we actually work in this repo. See [Branching and Pull Requests](Branching-and-Pull-Requests) for our specific conventions once you're comfortable with the basics.
@@ -36,4 +40,4 @@ From Rumana Haque's (IBM) "System Verification Test (SVT) Requirements" class se
 
 See [Teams](Teams) for the current roster and lead.
 
-See also: [Teams](Teams), [Team Workflow](Team-Workflow), [About](About), [ADR: CI/CD Pipeline](ADR-CI-CD-Pipeline), [Storybook Guide](Storybook-Guide)
+See also: [Teams](Teams), [Team Workflow](Team-Workflow), [About](About), [ADR: CI/CD Pipeline](ADR-CI-CD-Pipeline), [Storybook Guide](Storybook-Guide), [Reviewing Pull Requests](Reviewing-Pull-Requests)

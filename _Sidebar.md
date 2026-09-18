@@ -28,6 +28,7 @@
 
 **Contributing**
 - [Branching and Pull Requests](Branching-and-Pull-Requests)
+- [Reviewing Pull Requests](Reviewing-Pull-Requests)
 
 **Decisions (ADRs)**
 - [Decisions](Decisions)
