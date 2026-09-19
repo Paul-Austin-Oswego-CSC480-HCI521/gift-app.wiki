@@ -7,6 +7,7 @@
 
 **Teams**
 - [Front-End](Team-Front-End)
+  - [Frontend Role Delegation Proposal](Frontend-Role-Delegation-Proposal)
 - [Backend](Team-Backend)
 - [QA](Team-QA)
 - [Requirements](Team-Requirements)

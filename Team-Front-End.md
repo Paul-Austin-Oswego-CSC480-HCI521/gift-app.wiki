@@ -54,6 +54,10 @@ Keep these open once you're actually building. Not meant to be read front-to-bac
 - [GitHub Skills: Introduction to GitHub](https://github.com/skills/introduction-to-github) — interactive, hands-on, ties into how we actually work in this repo. See [Branching and Pull Requests](Branching-and-Pull-Requests) for our specific conventions once you're comfortable with the basics.
 - [git-town](https://www.git-town.com/) — once you're comfortable with the basics, this is worth installing. It automates the repetitive parts of working in feature branches (branching off `main`, keeping your branch in sync as `main` moves, shipping it once the PR merges), which is a real time-saver once you're context-switching between several branches. See [Branching and Pull Requests](Branching-and-Pull-Requests) for the full workflow it fits into.
 
+## Proposed: role delegation
+
+[Frontend Role Delegation Proposal](Frontend-Role-Delegation-Proposal): a proposed split of frontend work into specialized lanes (component builder, test writer, page assembler, full-stack bridge) plus tooling/code-review and focal-point responsibilities, and how a feature flows through a 2-week sprint under that split. Not yet adopted, under discussion in `#full-stack`.
+
 ## Coordinating with Backend
 
 [`frontend/docs/api-expectations.md`](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/blob/main/frontend/docs/api-expectations.md) documents what the frontend expects from the Open Liberty backend: local CORS, the `VITE_API_BASE_URL` environment variable, JSON REST responses, and the `Authorization: Bearer <token>` convention. It remains an expectations document rather than a finalized API contract. The frontend and backend are separate applications, and the database/API connection is still being wired up; update this document as real endpoints and authentication flows land.
