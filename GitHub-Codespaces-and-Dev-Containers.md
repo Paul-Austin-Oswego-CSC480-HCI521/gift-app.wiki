@@ -30,7 +30,7 @@ A Codespace is a cloud dev environment: your own container, running the config i
 
 ## Things to still do yourself
 
-- The backend reads the database password from a `POSTGRES_PASSWORD` environment variable via a `server.env` file next to `server.xml` (see the root [README](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app#build-and-run-locally)) — that secret isn't baked into the container, so create that file inside the Codespace.
+- The backend reads the database password from a `POSTGRES_PASSWORD` environment variable via a `server.env` file next to `server.xml` (see the root [README](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app#build-and-run-locally)) — that secret isn't baked into the container, so create that file inside the Codespace. Shauna so far has not needed to run the backend at all so this may not be an issue.
 - Codespaces auto-stop after a period of inactivity (and can be deleted from the **Codespaces** tab under your account, or from the repo's Code button) to avoid burning through your free quota.
 
 ## Why a dev container instead of just docs
