@@ -28,6 +28,28 @@ Shauna has already enabled these libraries for our shared team, so if you're wor
 
 Once enabled, Carbon's components, color styles, and type styles show up in the Assets panel like any other library — drag them onto the canvas instead of drawing new shapes.
 
+## Dev Mode
+
+Dev Mode is included in every seat on our Figma Education plan. You do not need to request anything extra or upgrade a seat to get it.
+
+To turn Dev Mode on inside a file, open the file in Figma Design, then click the Dev Mode toggle in the toolbar (it sits next to Design in the mode switcher) or press Shift plus D on your keyboard. Use the same toggle, or the same keyboard shortcut, to switch back to Design mode. Opening a link someone shares that was copied while they were in Dev Mode will also drop you straight into Dev Mode automatically.
+
+For the full walkthrough of what Dev Mode shows (specs, code snippets, assets) see Figma's own Guide to Dev Mode: https://help.figma.com/hc/en-us/articles/15023124644247-Guide-to-Dev-Mode
+
+If someone on the team cannot see the toggle, ask Shauna, since she manages the Education workspace.
+
+## Connecting Carbon components to code
+
+Shauna set up a documentation mapping directly in Figma's Dev Mode panel that links each Carbon component in our Figma library to that same component in the official Carbon Web Components Storybook at https://web-components.carbondesignsystem.com/.
+
+With this in place, opening a Carbon component in Dev Mode gives you a direct link out to that component's real markup, props, and usage examples in IBM's own Storybook, instead of relying on the Figma layer alone. You can go to the code tab in the bottom tab in Storybook, and grab the web components code you need to set up the inital web components code you need. Follow how the other components were set up in the code for guidance.
+
+For Carbon components specifically, mostly ignore the CSS Dev Mode suggests. The Carbon web components we import already ship with their own styling built in, so that generated CSS is usually redundant and sometimes actively wrong to copy in. Use the Code Connect link to the official Storybook instead to see how the component is meant to be used.
+
+This is a different Storybook than the one gift-app uses. Our own components, the ones we build for this project rather than pull from Carbon, are documented in our project Storybook instead. See Storybook Guide for that.
+
+Because this mapping is published through Figma's Code Connect flow, it lives inside Figma itself. There is nothing to install or pull down from the repo to use it, and it only applies to components sourced from the Carbon library. Ask Shauna if a Carbon component is not linking out correctly, or if you want to see how a specific mapping is set up.
+
 ## Using it day to day
 
 - **Start from a Carbon component, don't redraw one.** If you need a button, text input, tag, modal, etc., check the Assets panel first. If it's not there, ask before building a one-off — there's a good chance an existing Carbon variant already covers it.
@@ -39,15 +61,6 @@ Once enabled, Carbon's components, color styles, and type styles show up in the 
 
 Shauna recorded [a tutorial](https://us06web.zoom.us/rec/share/jWVtcRZELkGZICmYLkAbUGRNOTihoYl6OiZelJeHYzE1gJxNdJYrQMXi1a7Jxazw.PUgwpXzFJZU5E1Pk) and has posted it to Zoom.
 
-## Dev Mode
-
-Dev Mode is included in every seat on our Figma Education plan. You do not need to request anything extra or upgrade a seat to get it.
-
-To turn Dev Mode on inside a file, open the file in Figma Design, then click the Dev Mode toggle in the toolbar (it sits next to Design in the mode switcher) or press Shift plus D on your keyboard. Use the same toggle, or the same keyboard shortcut, to switch back to Design mode. Opening a link someone shares that was copied while they were in Dev Mode will also drop you straight into Dev Mode automatically.
-
-For the full walkthrough of what Dev Mode shows (specs, code snippets, assets) see Figma's own Guide to Dev Mode: https://help.figma.com/hc/en-us/articles/15023124644247-Guide-to-Dev-Mode
-
-If someone on the team cannot see the toggle, ask Shauna, since she manages the Education workspace.
 
 ## References
 
