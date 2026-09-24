@@ -14,6 +14,8 @@ If you're new to the repo (including future us, several sprints from now), start
 
 **[Decisions](Decisions)** — our [Architecture Decision Records](https://adr.github.io/) (ADRs): open questions with options on the table, tracked until a call is made.
 
+**[GitHub Codespaces and Dev Containers](GitHub-Codespaces-and-Dev-Containers)** — how to launch a one-click cloud dev environment for this repo, and what's pre-installed in it.
+
 Use the sidebar to navigate directly to any page. The sidebar groups pages by purpose: documentation orientation, teams, shared context, guides, contribution workflow, and ADRs.
 
 ## Where else to look
