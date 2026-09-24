@@ -46,7 +46,7 @@ With this in place, opening a Carbon component in Dev Mode gives you a direct li
 
 For Carbon components specifically, mostly ignore the CSS Dev Mode suggests. The Carbon web components we import already ship with their own styling built in, so that generated CSS is usually redundant and sometimes actively wrong to copy in. Use the Code Connect link to the official Storybook instead to see how the component is meant to be used.
 
-This is a different Storybook than the one gift-app uses. Our own components, the ones we build for this project rather than pull from Carbon, are documented in our project Storybook instead. See Storybook Guide for that.
+This is a different Storybook than the one gift-app uses. Our own components, the ones we build for this project rather than pull from Carbon, are documented in our project Storybook instead. See [Storybook Guide](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/wiki/Storybook-Guide) for that.
 
 Because this mapping is published through Figma's Code Connect flow, it lives inside Figma itself. There is nothing to install or pull down from the repo to use it, and it only applies to components sourced from the Carbon library. Ask Shauna if a Carbon component is not linking out correctly, or if you want to see how a specific mapping is set up.
 
