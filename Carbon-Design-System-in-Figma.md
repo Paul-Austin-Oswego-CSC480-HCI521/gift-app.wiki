@@ -39,6 +39,16 @@ Once enabled, Carbon's components, color styles, and type styles show up in the 
 
 Shauna recorded [a tutorial](https://us06web.zoom.us/rec/share/jWVtcRZELkGZICmYLkAbUGRNOTihoYl6OiZelJeHYzE1gJxNdJYrQMXi1a7Jxazw.PUgwpXzFJZU5E1Pk) and has posted it to Zoom.
 
+## Dev Mode
+
+Dev Mode is included in every seat on our Figma Education plan. You do not need to request anything extra or upgrade a seat to get it.
+
+To turn Dev Mode on inside a file, open the file in Figma Design, then click the Dev Mode toggle in the toolbar (it sits next to Design in the mode switcher) or press Shift plus D on your keyboard. Use the same toggle, or the same keyboard shortcut, to switch back to Design mode. Opening a link someone shares that was copied while they were in Dev Mode will also drop you straight into Dev Mode automatically.
+
+For the full walkthrough of what Dev Mode shows (specs, code snippets, assets) see Figma's own Guide to Dev Mode: https://help.figma.com/hc/en-us/articles/15023124644247-Guide-to-Dev-Mode
+
+If someone on the team cannot see the toggle, ask Shauna, since she manages the Education workspace.
+
 ## References
 
 - [Carbon Design System](https://carbondesignsystem.com/) — the design system itself.
