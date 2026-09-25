@@ -2,6 +2,10 @@
 
 Top-level home for the Backend (Full Stack) team's own documentation. Import your own docs, API references, and setup notes here as you produce them. The repository currently contains a separate Open Liberty/Maven backend and a Vite/Storybook frontend; they communicate over REST rather than being one combined Maven web application.
 
+## Testing ownership
+
+Per [ADR: Testing Ownership](ADR-Testing-Ownership), Back-End owns **API and database testing** — exercising the JAX-RS/Open Liberty REST layer and the Neon-hosted PostgreSQL database (see [ADR: Database](ADR-Database)) directly. QA owns end-to-end/SVT testing on top of this, using Playwright (see [Playwright for QA](Playwright-for-QA)). Backend's work is tracked on its own board view: [Backend board view](https://github.com/orgs/Paul-Austin-Oswego-CSC480-HCI521/projects/3/views/8).
+
 ## Current project state
 
 - The backend uses Open Liberty, MicroProfile/JAX-RS patterns, Maven, and Java 21 as required by the project README.
@@ -52,4 +56,4 @@ For the local PostgreSQL-backed setup, start PostgreSQL, create the `giftapp` da
 
 See [Teams](Teams) for the current roster, focal point, and GitHub handles.
 
-See also: [Teams](Teams), [Team Workflow](Team-Workflow), [About](About)
+See also: [Teams](Teams), [Team Workflow](Team-Workflow), [About](About), [ADR: Testing Ownership](ADR-Testing-Ownership), [ADR: Database](ADR-Database)

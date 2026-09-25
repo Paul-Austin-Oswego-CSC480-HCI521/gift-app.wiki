@@ -1,11 +1,16 @@
+# ADR-007: Frontend Role Delegation
 
-> **Status: Proposed.** This is a working strategy raised for discussion in `#full-stack` / the frontend Discord thread, not yet adopted by the team. Update this note once the team has actually agreed to it.
+Parent page: [Decisions](Decisions)
 
-Parent page: [Team-Front-End](Team-Front-End)
+**Status:** Accepted, in effect as of **Sprint 3**.
 
-Splits frontend work into specialized lanes so no one has to hold the whole stack (components, tests, page assembly, API integration) at once while ramping up. Lanes are self-selected, not assigned.
+## Context
 
-## Roles
+Frontend work (components, tests, page assembly, API integration) was at risk of everyone trying to hold the whole stack at once while the team ramped up on Web Components and Carbon. The team proposed splitting frontend work into specialized lanes so no one has to hold the whole stack alone. This was raised for discussion in `#full-stack` / the frontend Discord thread as a working strategy, and has since been adopted, effective Sprint 3.
+
+## Decision
+
+Split frontend work into the lanes below. Lanes are self-selected, not assigned.
 
 | Role | Owns | Repo areas |
 |---|---|---|
@@ -20,6 +25,8 @@ Component builder and page assembler are the two lanes closest to reusable UI an
 
 Since two engineers are interested in the full-stack bridge lane and Backend only has scaffolding endpoints so far, alternate which of the two holds it each sprint; the other slots into a frontend lane that sprint for cross-training.
 
+These roles map directly to the frontend-role labels used on issues — see [GitHub Issues and Projects](GitHub-Issues-and-Projects) for the label list (`component-builder`, `page-assembler`, `full-stack-bridge`, `tooling-code-review`, `test-writer`, `focal-point`) and the Front-End board view: [Front-End view](https://github.com/orgs/Paul-Austin-Oswego-CSC480-HCI521/projects/3/views/6).
+
 ## How a feature flows through a 2-week sprint
 
 1. **Sprint planning (day 1).** Focal point breaks the feature into: which component(s), which page(s), what the bridge lane needs to confirm with Backend.
@@ -31,11 +38,15 @@ Since two engineers are interested in the full-stack bridge lane and Backend onl
 
 ## Design handoff (Usability to Frontend)
 
-Not yet solved by the lane split above: who reviews designs from Usability and turns them into tickets. Component builder and page assembler are the natural long-term owners, since they're closest to "what does this screen/component need to look like and do." Until the team has reps doing that, the focal point and tooling/code-review lead handle design review and ticket creation, and bring whoever holds those two lanes in to shadow it after a sprint or two before handing it off.
+Not yet fully solved by the lane split above: who reviews designs from Usability and turns them into tickets. Component builder and page assembler are the natural long-term owners, since they're closest to "what does this screen/component need to look like and do." Until the team has reps doing that, the focal point and tooling/code-review lead handle design review and ticket creation, and bring whoever holds those two lanes in to shadow it after a sprint or two before handing it off.
 
 ## Rotation
 
 - **Standups (2x/week)** and the **Friday demo** rotate round-robin across the whole team so presentation duty is shared.
 - The **full-stack bridge** lane alternates independently, since that's driven by workload (how much real backend integration exists that sprint), not by fairness.
 
-See also: [Team-Front-End](Team-Front-End), [Team-Workflow](Team-Workflow)
+## Consequences
+
+Frontend contributors ramping up have a clear starting lane instead of the whole stack at once, and cross-training happens deliberately (full-stack bridge rotation, lane-shadowing for design handoff) rather than by accident. The design-handoff gap remains open and should be revisited once the team has more reps in the component builder / page assembler lanes.
+
+See also: [Team Front-End](Team-Front-End), [Team Workflow](Team-Workflow), [Decisions](Decisions)

@@ -2,6 +2,12 @@
 
 Top-level home for the Quality Assurance team's own documentation. Import your own docs, test plans, and process notes here as you produce them.
 
+## Testing ownership
+
+Per [ADR: Testing Ownership](ADR-Testing-Ownership) (decided 2026-09-25), QA owns **user workflows, regression runs, load/stress testing, and system verification (SVT)** — the cross-cutting, end-to-end layer, sitting on top of Front-End's component/visual tests and Back-End's API/database tests. The team is standardizing on **Playwright** for end-to-end tests; see [Playwright for QA](Playwright-for-QA) for a beginner-friendly setup guide aimed specifically at SVT use.
+
+QA's work is tracked on the QA-filtered view of the Gift App F26 Project board: [QA board view](https://github.com/orgs/Paul-Austin-Oswego-CSC480-HCI521/projects/3/views/12) (migrated from Trello — see [GitHub Issues and Projects](GitHub-Issues-and-Projects)).
+
 ## Class materials: SVT & testing fundamentals
 
 From Rumana Haque's (IBM) "System Verification Test (SVT) Requirements" class session (9/2/2026):
@@ -18,6 +24,8 @@ From Rumana Haque's (IBM) "System Verification Test (SVT) Requirements" class se
 ## Tools
 
 - [Storybook Guide](Storybook-Guide) — how to run the frontend's Storybook locally and use it for visual review, edge-case testing (long titles, broken images, empty states), and accessibility (WCAG) checks on individual UI components, without needing a full app build or real account data.
+- [Playwright for QA](Playwright-for-QA) — QA's standardized tool for end-to-end/SVT tests: what it is, how to record a test with Codegen without writing code, and how to debug a failure with the Trace Viewer. Written for people with no coding experience.
+- [GitHub Actions Guide](GitHub-Actions-Guide) — how the repo's CI checks work today (Storybook, Happo), how to read check results on a PR, and where a future Playwright CI job would plug in.
 
 ## What might go here
 
@@ -40,4 +48,4 @@ Manual QA review happens against a live Netlify deploy preview of a pull request
 
 See [Teams](Teams) for the current roster and lead.
 
-See also: [Teams](Teams), [Team Workflow](Team-Workflow), [About](About), [ADR: CI/CD Pipeline](ADR-CI-CD-Pipeline), [Storybook Guide](Storybook-Guide), [Reviewing Pull Requests](Reviewing-Pull-Requests)
+See also: [Teams](Teams), [Team Workflow](Team-Workflow), [About](About), [ADR: Testing Ownership](ADR-Testing-Ownership), [ADR: CI/CD Pipeline](ADR-CI-CD-Pipeline), [Storybook Guide](Storybook-Guide), [Playwright for QA](Playwright-for-QA), [Reviewing Pull Requests](Reviewing-Pull-Requests)

@@ -54,9 +54,13 @@ Keep these open once you're actually building. Not meant to be read front-to-bac
 - [GitHub Skills: Introduction to GitHub](https://github.com/skills/introduction-to-github) — interactive, hands-on, ties into how we actually work in this repo. See [Branching and Pull Requests](Branching-and-Pull-Requests) for our specific conventions once you're comfortable with the basics.
 - [git-town](https://www.git-town.com/) — once you're comfortable with the basics, this is worth installing. It automates the repetitive parts of working in feature branches (branching off `main`, keeping your branch in sync as `main` moves, shipping it once the PR merges), which is a real time-saver once you're context-switching between several branches. See [Branching and Pull Requests](Branching-and-Pull-Requests) for the full workflow it fits into.
 
-## Proposed: role delegation
+## Role delegation
 
-[Frontend Role Delegation Proposal](Frontend-Role-Delegation-Proposal): a proposed split of frontend work into specialized lanes (component builder, test writer, page assembler, full-stack bridge) plus tooling/code-review and focal-point responsibilities, and how a feature flows through a 2-week sprint under that split. Not yet adopted, under discussion in `#full-stack`.
+Frontend work is split into specialized lanes (component builder, test writer, page assembler, full-stack bridge, tooling/code-review, focal point) — **[ADR: Frontend Role Delegation](ADR-Frontend-Role-Delegation)** covers the full role breakdown and how a feature flows through a 2-week sprint under that split. Accepted, in effect as of Sprint 3. Frontend's work is tracked on its own board view: [Front-End board view](https://github.com/orgs/Paul-Austin-Oswego-CSC480-HCI521/projects/3/views/6).
+
+## Testing ownership
+
+Per [ADR: Testing Ownership](ADR-Testing-Ownership), Front-End owns **visual regression and component unit tests** — Storybook + Happo for visual/accessibility regression (see [Storybook Guide](Storybook-Guide), [ADR: CI/CD Pipeline](ADR-CI-CD-Pipeline)) and Vitest for component-level unit tests. QA owns end-to-end/SVT testing on top of this, using Playwright (see [Playwright for QA](Playwright-for-QA)).
 
 ## Coordinating with Backend
 
@@ -73,4 +77,4 @@ Keep these open once you're actually building. Not meant to be read front-to-bac
 
 Add anything team-specific here as we go: setup instructions, coding conventions, useful snippets, decisions made in `#full-stack` that are worth keeping. Keep exact setup commands and environment-variable details in the repository's frontend README and docs so they can be tested with the code.
 
-See also: [Teams](Teams), [Team Workflow](Team-Workflow), [ADR: Frontend Framework](ADR-Frontend-Framework), [GitHub Education and Copilot](GitHub-Education-and-Copilot), [Storybook Guide](Storybook-Guide)
+See also: [Teams](Teams), [Team Workflow](Team-Workflow), [ADR: Frontend Framework](ADR-Frontend-Framework), [ADR: Frontend Role Delegation](ADR-Frontend-Role-Delegation), [ADR: Testing Ownership](ADR-Testing-Ownership), [GitHub Education and Copilot](GitHub-Education-and-Copilot), [Storybook Guide](Storybook-Guide)

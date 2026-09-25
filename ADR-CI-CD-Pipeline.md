@@ -24,7 +24,12 @@ Happo is now wired into the repository's Storybook workflow as the current imple
 
 ## Current interim setup
 
-Storybook is currently hosted on GitHub Pages by [`.github/workflows/storybook-pages.yml`](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/blob/main/.github/workflows/storybook-pages.yml). GitHub Actions installs the frontend dependencies, runs `npm run build-storybook`, and deploys `frontend/storybook-static` with the official Pages actions. The workflow runs for pushes to `feature/ui-start` and `main`, and can also be started manually.
+GitHub Actions runs exactly two workflows in this repository today, both under `.github/workflows/`:
+
+- [`storybook-pages.yml`](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/blob/main/.github/workflows/storybook-pages.yml) — triggered by pushes to `feature/ui-start` or `main`, or a manual run. Installs the frontend dependencies, runs `npm run build-storybook`, and deploys `frontend/storybook-static` to GitHub Pages with the official Pages actions.
+- [`happo.yml`](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/blob/main/.github/workflows/happo.yml) — triggered by pushes to `main` and by pull requests targeting `main`. Installs the frontend dependencies and runs Happo visual/accessibility regression against the Storybook build, authenticating with the `HAPPO_API_KEY` and `HAPPO_API_SECRET` repository secrets.
+
+See [GitHub Actions Guide](GitHub-Actions-Guide) for a beginner-friendly walkthrough of what GitHub Actions is, how to read a check's status on a PR, and how to re-run a failed job — this ADR stays focused on the decision and rationale, not day-to-day usage.
 
 This is an interim implementation, not a final hosting decision. GitHub Pages provides one shared published site for the repository, so it does not automatically provide an isolated, stable Storybook URL for every pull request. We may move or supplement it with a provider such as Netlify if per-PR previews become a requirement, or if the team's cost, privacy, workflow, or hosting needs change. See the [Storybook Guide](Storybook-Guide) for setup and operating details.
 

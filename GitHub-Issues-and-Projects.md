@@ -4,7 +4,7 @@ This page explains what GitHub Issues and GitHub Projects are, how to use them d
  
 ## Issues vs. Projects vs. Discussions
  
-These three get confused easily, so per the [Documentation Map](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/wiki/Documentation-Map):
+These three get confused easily, so per [Home](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/wiki/Home):
  
 - **Issue** — an actionable problem or task ("build the login form," "fix the broken redirect"). One issue is normally one piece of work.
 - **Project** — a board that organizes issues (and PRs) across a workflow. It doesn't hold work itself; it visualizes and tracks issues that live in the repo.
@@ -24,7 +24,7 @@ An [Issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/usin
 5. Apply labels (see below), an assignee if known, and add it to the **Gift App F26 Project** board.
 ### Labels used in this repo
  
-Labels do two jobs here: normal GitHub triage (bug, enhancement, documentation, etc.) and **frontend role tagging**, which maps to the roles described in the [Frontend Role Delegation Proposal](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/wiki/Frontend-Role-Delegation-Proposal).
+Labels do two jobs here: normal GitHub triage (bug, enhancement, documentation, etc.) and **frontend role tagging**, which maps to the roles described in [ADR: Frontend Role Delegation](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/wiki/ADR-Frontend-Role-Delegation).
  
 | Label | Meaning |
 |---|---|
@@ -62,7 +62,7 @@ This is an org-level project (not tied to a single repo), currently tracking iss
 **Views** (tabs across the top of the board):
  
 - **Backlog** — the default board view, grouped by status. This is the one most people will use.
-- **frontend**, **backend**, **QA** — filtered board views scoped to each team's work.
+- **frontend** ([view](https://github.com/orgs/Paul-Austin-Oswego-CSC480-HCI521/projects/3/views/6)), **backend** ([view](https://github.com/orgs/Paul-Austin-Oswego-CSC480-HCI521/projects/3/views/8)), **QA** ([view](https://github.com/orgs/Paul-Austin-Oswego-CSC480-HCI521/projects/3/views/12)) — filtered board views scoped to each team's work. QA completed its migration off Trello onto this board — see [ADR: Testing Ownership](ADR-Testing-Ownership) — so the QA view is now QA's board of record for new work.
 - **Roadmap** — timeline-style view.
 - **Team items** — grouped by assignee.
 Anyone can add a **New view** for a different filter/grouping without disturbing these.

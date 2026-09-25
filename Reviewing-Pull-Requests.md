@@ -8,7 +8,7 @@ Parent page: [Team QA](Team-QA), [Team Usability](Team-Usability)
 
 ## 1. Find a pull request to review
 
-- Go to the [repo](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/OZ-CSC-480-HCI-521-Fall-2026-Public) and click the **Pull requests** tab near the top.
+- Go to the [repo](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app) and click the **Pull requests** tab near the top.
 - This lists every open PR. If you were specifically asked to review one, click into it by title. Otherwise, the **Review requested** filter (top of the list) shows PRs where someone asked for your review by name.
 - Each PR page has three tabs you'll use: **Conversation** (the description and all comments), **Files changed** (the actual code diff, where you can leave targeted comments), and **Checks** (automated build/deploy status).
 
@@ -56,7 +56,7 @@ This matters more for non-blocking feedback than for bugs — an `issue:` and a 
 From the **Files changed** tab, click **Review changes** (top right) to submit your overall verdict alongside any inline comments you left:
 
 - **Comment**: you have feedback, but it's not a blocker either way — use this for observations, questions, or praise that doesn't need to hold up the merge.
-- **Approve**: it works and meets what you were checking for. This is required for some PRs before they can merge (see [CODEOWNERS](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/OZ-CSC-480-HCI-521-Fall-2026-Public/blob/main/.github/CODEOWNERS)).
+- **Approve**: it works and meets what you were checking for. This is required for some PRs before they can merge (see [CODEOWNERS](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/blob/main/.github/CODEOWNERS)).
 - **Request changes**: something needs to be fixed before this should merge — a bug, a broken flow, a usability problem that fails the acceptance criteria. Be specific about what needs to change; an `issue:`-labeled comment explaining what you saw and what you expected is usually enough.
 
 You can always come back and update your review once changes are pushed — Netlify rebuilds the deploy preview automatically on every new commit to the PR.

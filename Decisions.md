@@ -8,12 +8,14 @@ ADRs are numbered in creation order. They are grouped below by their current sta
 
 - [ADR-001: Frontend Framework](ADR-Frontend-Framework) — Decided 2026-09-04
 - [ADR-003: Database](ADR-Database) — Decided 2026-09-14; Neon hosted PostgreSQL
+- [ADR-006: Testing Ownership](ADR-Testing-Ownership) — Decided 2026-09-25; Front-End owns visual regression & component tests, Back-End owns API/DB tests, QA owns user workflows/regression/load-stress/SVT, Playwright standardized for E2E
+- [ADR-007: Frontend Role Delegation](ADR-Frontend-Role-Delegation) — Accepted, in effect as of Sprint 3
 
 ## Proposed ADRs
 
-- [ADR-002: CI/CD Pipeline](ADR-CI-CD-Pipeline) — Repository-wide policy remains open; interim Storybook automation exists
+- [ADR-002: CI/CD Pipeline](ADR-CI-CD-Pipeline) — Repository-wide policy remains open; GitHub Actions is the current working implementation (Storybook + Happo)
 - [ADR-004: Deployment Target](ADR-Deployment-Target) — Interim static hosting exists; long-term full-stack target remains open
-- [ADR-005: App Name](ADR-App-Name) — Open
+- [ADR-005: App Name](ADR-App-Name) — Repo renamed to `gift-app` as a working name; final product name still open
 
 ## Decision Gaps To Triage
 
@@ -25,7 +27,7 @@ needs documenting.
 - **Authentication and JWT lifecycle:** token issuance, storage, refresh/expiry, validation, and logout responsibilities.
 - **Frontend/backend API contract:** resource schemas, error responses, versioning, and ownership of contract changes.
 - **Database deployment topology:** application/database environments, migrations, backups, and operational ownership beyond the provider choice in ADR-003.
-- **CI/CD ownership and required checks:** merge gates, Storybook publishing, accessibility checks, and visual regression policy.
+- **CI/CD required checks:** whether Storybook publishing, Happo, and (eventually) Playwright are blocking or advisory merge gates. (Testing *ownership* by team and layer is now settled — see ADR-006.)
 - **Production hosting and CORS:** the final full-stack deployment target, environment configuration, and allowed origins beyond the interim deployment described in ADR-004.
 - **Usability analytics governance:** consent, masking, retention, access, and acceptable use for Microsoft Clarity recordings and heatmaps.
 
