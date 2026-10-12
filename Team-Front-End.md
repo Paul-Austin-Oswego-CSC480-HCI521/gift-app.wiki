@@ -56,7 +56,7 @@ Keep these open once you're actually building. Not meant to be read front-to-bac
 
 ## Role delegation
 
-Frontend work is split into specialized lanes (component builder, test writer, page assembler, full-stack bridge, tooling/code-review, focal point) — **[ADR: Frontend Role Delegation](ADR-Frontend-Role-Delegation)** covers the full role breakdown and how a feature flows through a 2-week sprint under that split. Accepted, in effect as of Sprint 3. Frontend's work is tracked on its own board view: [Front-End board view](https://github.com/orgs/Paul-Austin-Oswego-CSC480-HCI521/projects/3/views/6).
+Frontend work is split into specialized lanes (component builder, test writer, page assembler, tooling/code-review, focal point) — **[ADR: Frontend Role Delegation](ADR-Frontend-Role-Delegation)** covers the role breakdown and how a feature flows through a 2-week sprint under that split. A separate full-stack bridge lane was not approved; API integration is coordinated directly between Frontend and Backend teammates. Frontend's work is tracked on its own board view: [Front-End board view](https://github.com/orgs/Paul-Austin-Oswego-CSC480-HCI521/projects/3/views/6).
 
 ## Testing ownership
 

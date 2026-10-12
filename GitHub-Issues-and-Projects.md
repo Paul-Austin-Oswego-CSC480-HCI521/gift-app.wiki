@@ -32,7 +32,6 @@ Labels do two jobs here: normal GitHub triage (bug, enhancement, documentation, 
 | `quality-assurance` | QA-owned work |
 | `component-builder` | Frontend role: builds reusable web components |
 | `page-assembler` | Frontend role: assembles pages from components |
-| `full-stack-bridge` | Frontend role: API contracts and wiring frontend to backend |
 | `backend-connection` | Connecting the frontend to backend data |
 | `tooling-code-review` | Frontend role: CI, tooling, and PR reviews |
 | `test-writer` | Frontend role: writes and maintains tests |
