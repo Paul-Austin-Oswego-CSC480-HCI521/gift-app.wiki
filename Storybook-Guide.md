@@ -26,7 +26,11 @@ gift-app/
 └── frontend/
     ├── .storybook/       # Storybook configuration
     ├── src/
-    │   └── components/   # Components + their .stories files live here
+    │   └── components/   # gift-* components, tests, and co-located stories
+    ├── stories/
+    │   ├── Foundations/       # Brand tokens, typography, and assets
+    │   ├── CarbonComponents/  # Themed stock Carbon components
+    │   └── PageLayouts/       # Whole-page templates
     └── package.json
 ```
 
@@ -102,14 +106,31 @@ There's usually also a **"Docs"** tab per component showing auto-generated docum
 
 ## What a "story" actually is
 
-A story is just a small file that lives next to the component, usually named `ComponentName.stories.js` (or `.jsx`/`.ts`). Each story describes one specific way to render that component. For example, a gift card component might have stories for:
+A story is a JavaScript file named `<name>.stories.js` that describes one or more meaningful ways
+to render an element or page. Stories are arranged in four top-level groups:
 
-- `Default` a normal gift card with a title, image, and price
-- `LongTitle` same card, but with an unusually long title, to check text wrapping
-- `NoImage` what it looks like when the image fails to load
-- `OnSale` with a discount badge showing
+| Group | Use it for | Location |
+|---|---|---|
+| `Foundations` | Brand assets and foundational tokens such as color, typography, and border radius | `frontend/stories/Foundations/` |
+| `Carbon Components` | Stock `cds-*` elements with the brand theme applied; no app-specific components or copy | `frontend/stories/CarbonComponents/` |
+| `Custom Components` | App-specific `gift-*` elements and compositions of Carbon elements | `frontend/src/components/<tag-name>/<tag-name>.stories.js` |
+| `Page Layouts` | Whole app page templates assembled from shared components | `frontend/stories/PageLayouts/` |
 
-You don't need to write stories to *use* Storybook, you can browse and test existing ones just by running it and clicking around. Writing new stories comes later, once you're adding or changing components yourself.
+Do not add other top-level groups. A custom component story belongs beside its component; don't
+duplicate that component's story under Carbon Components. Global themes are loaded by
+`.storybook/preview.js`, so stories should import only additional styles they specifically need.
+See [`frontend/AGENTS.md`](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/blob/main/frontend/AGENTS.md)
+for the full rules and examples.
+
+Each story describes one or more meaningful states for its component or page. For example, a
+form component might have stories for:
+
+- `Default` the normal, ready-to-use form
+- `ValidationError` the form after invalid input
+- `Loading` the form while a request is in progress
+
+Use the `Default` export for the primary story and add other stories only for meaningful states,
+not one-off demos. You don't need to write stories to *use* Storybook; browse them by running it.
 
 ## How QA can use this
 

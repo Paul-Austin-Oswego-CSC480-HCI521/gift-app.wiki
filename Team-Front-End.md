@@ -4,7 +4,27 @@ Top-level home for the Front-End team's own documentation. As we build out real 
 
 Right now this page is the team's **onboarding and working guide** — everyone on Front-End has worked with HTML/CSS before, but not with a JS framework or a component-based design system. The working frontend now lives in `/frontend/`; this page covers the architecture and coordination context, while the repository README covers exact commands.
 
-Team roster: [Teams](Teams). Frontend architecture is **decided (2026-09-04)** — we're building a decoupled Vite single-page app with the **Carbon Design System's Web Components implementation** (`@carbon/web-components`) and plain JavaScript. See [ADR: Frontend Framework](ADR-Frontend-Framework) and [Front End UI Framework options](Front-End-UI-Framework-options) for the full reasoning. See [`frontend/README.md`](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/blob/main/frontend/README.md) for hands-on setup and commands.
+Team roster: [Teams](Teams). Frontend architecture is **decided (2026-09-04)** — we're building a decoupled Vite frontend with the **Carbon Design System's Web Components implementation** (`@carbon/web-components`) and plain JavaScript. The current app uses separate HTML entry points rather than a client-routed single-page app. See [ADR: Frontend Framework](ADR-Frontend-Framework) and [Front End UI Framework options](Front-End-UI-Framework-options) for the full reasoning. See [`frontend/README.md`](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/blob/main/frontend/README.md) for hands-on setup and commands.
+
+## Current frontend structure and conventions
+
+- `frontend/index.html` and `frontend/create-account.html` are the current Vite page entry points.
+  Each composes its page in HTML, loads shared `src/index.js` plus its page module, and links the
+  global stylesheets directly in `<head>` to avoid a flash of unstyled content.
+- `frontend/src/components/<tag-name>/` holds a custom element and its co-located test and
+  Storybook story. Prefer Carbon elements and compose them into `gift-*` elements when app-specific
+  behavior or structure is needed.
+- Shared CSS responsibilities are separated: `src/styles/app.css` imports Carbon's base styles and
+  provides common primitives such as `.fill-height`; `brand-theme.css` defines the brand tokens
+  and Carbon overrides; `page-templates.css` owns reusable page layouts such as `.page-auth` and
+  `.page-main`. Reuse these page templates instead of adding one-off layout CSS.
+- Storybook stories are organized as `Foundations`, `Carbon Components`, `Custom Components`, and
+  `Page Layouts`. Custom component stories live beside their component; the other three groups
+  live under `frontend/stories/`. Do not add a new top-level group without maintainer approval.
+
+The code references in [`frontend/AGENTS.md`](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/blob/main/frontend/AGENTS.md)
+and [`frontend/docs/frontend-structure.md`](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/blob/main/frontend/docs/frontend-structure.md)
+are the source of truth for current implementation details; keep them in sync as the code changes.
 
 ## Team tools
 
