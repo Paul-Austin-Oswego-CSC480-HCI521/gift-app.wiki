@@ -36,6 +36,7 @@ Keep these open once you're actually building. Not meant to be read front-to-bac
 - [Carbon Design System components](https://carbondesignsystem.com/components/overview/) — component-by-component docs, including the Web Components implementation (`@carbon/web-components`).
 - [Lit docs](https://lit.dev/) — the small library Carbon's Web Components are built on; useful once you're customizing beyond what Carbon ships out of the box.
 - [`frontend/docs/carbon-conventions.md`](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/blob/main/frontend/docs/carbon-conventions.md) — our team-specific usage conventions.
+- **Brand theme:** every page's `<body>` must include `data-carbon-theme="brand"` (e.g. `<body class="cds--white" data-carbon-theme="brand">`) or the brand colors from `brand-theme.css` won't apply. Dark variant: `class="cds--g100" data-carbon-theme="brand-dark"`. Details in the repo's [`carbon-conventions.md`](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/blob/main/frontend/docs/carbon-conventions.md).
 - [Storybook Guide](Storybook-Guide) — how to run and use Storybook to view/test components in isolation, without wiring up the backend.
 
 **Optional background: if we ever revisit a framework**
