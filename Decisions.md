@@ -14,7 +14,7 @@ ADRs are numbered in creation order. They are grouped below by their current sta
 ## Proposed ADRs
 
 - [ADR-002: CI/CD Pipeline](ADR-CI-CD-Pipeline) — Repository-wide policy remains open; GitHub Actions is the current working implementation (Storybook + Happo)
-- [ADR-004: Deployment Target](ADR-Deployment-Target) — Interim static hosting exists; long-term full-stack target remains open
+- [ADR-004: Deployment Target](ADR-Deployment-Target) — Interim static hosting exists; long-term full-stack target remains open; options and bundles evaluated (issue #54)
 - [ADR-005: App Name](ADR-App-Name) — Repo renamed to `gift-app` as a working name; final product name still open
 
 ## Decision Gaps To Triage
