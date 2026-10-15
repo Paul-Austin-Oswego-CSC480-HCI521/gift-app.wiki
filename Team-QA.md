@@ -2,6 +2,14 @@
 
 Top-level home for the Quality Assurance team's own documentation. Import your own docs, test plans, and process notes here as you produce them.
 
+
+## Getting a testable build
+
+See [QA builds and test environment](QA-Builds-and-Test-Environment) for PR previews, main builds, test resources, and support contacts.
+
+Build coordinator: Lin Thant (@linthantaung-gif).
+QA lead: Maureen Wang (@mwangster).
+
 ## Testing ownership
 
 Per [ADR: Testing Ownership](ADR-Testing-Ownership) (decided 2026-09-25), QA owns **user workflows, regression runs, load/stress testing, and system verification (SVT)** — the cross-cutting, end-to-end layer, sitting on top of Front-End's component/visual tests and Back-End's API/database tests. The team is standardizing on **Playwright** for end-to-end tests; see [Playwright for QA](Playwright-for-QA) for a beginner-friendly setup guide aimed specifically at SVT use.
