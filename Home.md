@@ -36,7 +36,7 @@ Keep one canonical version of shared policy or rationale; link to implementation
 - Add an owner and review trigger to policy pages, especially privacy, deployment, and CI/CD pages.
 - When a decision changes, update the ADR first, then update repository references and guides in the same work item.
 
-Review the [decision gaps](Decisions#decision-gaps-to-triage) before the next architecture or release planning session — currently JWT lifecycle, API contract ownership, database operations, CI/CD required checks, production hosting/CORS, and Clarity governance.
+Review the [decision gaps](Decisions#decision-gaps-to-triage) before the next architecture or release planning session — currently JWT lifecycle, API contract ownership, database operations, CI/CD required checks, production hosting operations, and Clarity governance.
 
 ## Where else to look
 

@@ -10,9 +10,19 @@ A beginner-friendly introduction to GitHub Actions: what it is, how it's used in
 
 A **workflow** is one automated job, defined in a YAML file under `.github/workflows/` in the repo. Each workflow says what triggers it (a push to a branch, a pull request, etc.) and what steps to run.
 
-## The two workflows currently running in this repo
+## The workflows currently running in this repo
 
-As of today there are exactly two workflows wired up:
+As of today there are four workflows wired up:
+
+### `unit-testing.yml` — Backend unit tests
+
+- **Triggers:** every push and every pull request.
+- **What it does:** sets up Java 21 and runs `./mvnw test`.
+
+### `frontend-checks.yml` — Frontend checks
+
+- **Triggers:** any pull request targeting `main` or `develop`.
+- **What it does:** runs four jobs in `frontend/`: Carbon-first lint (`npm run lint:carbon`), unit tests (`npm run test:unit`), Storybook tests (`npm run test:storybook`), and a production build (`npm run build`).
 
 ### `storybook-pages.yml` — Deploy Storybook to GitHub Pages
 
@@ -21,8 +31,8 @@ As of today there are exactly two workflows wired up:
 
 ### `happo.yml` — Happo visual/accessibility regression
 
-- **Triggers:** a push to `main`, or any pull request targeting `main`.
-- **What it does:** installs the frontend's dependencies and runs Happo against the Storybook build to catch visual and accessibility regressions. See [Frontend CI Proposal](Frontend-CI-Proposal) and [ADR: CI/CD Pipeline](ADR-CI-CD-Pipeline) for why Happo was chosen. This workflow needs two repository secrets, `HAPPO_API_KEY` and `HAPPO_API_SECRET`, to authenticate with Happo's service.
+- **Triggers:** a push to `main`, or any pull request targeting `main` or `develop`.
+- **What it does:** installs the frontend's dependencies and runs Happo against the Storybook build to catch visual and accessibility regressions. See [Frontend CI Proposal](Frontend-CI-Proposal) and [ADR: CI/CD Pipeline](ADR-CI-CD-Pipeline) for why Happo was chosen. This workflow needs two repository secrets, `HAPPO_API_KEY` and `HAPPO_API_SECRET`, to authenticate with Happo's service. It is currently non-blocking (`continue-on-error`) because the Happo screenshot quota is exhausted until 11/18.
 
 ## Watching a run and reading results
 

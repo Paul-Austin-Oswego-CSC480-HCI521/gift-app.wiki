@@ -91,7 +91,7 @@ Per [ADR: Testing Ownership](ADR-Testing-Ownership), Front-End owns **visual reg
 
 - The app runs locally with `npm run dev` from `frontend/` on Vite's default port `5173`.
 - Storybook runs with `npm run storybook` on port `6006`; use `npm run build-storybook` for the static build.
-- Storybook is currently deployed to GitHub Pages by GitHub Actions, while the Vite frontend is deployed to Netlify. These are interim hosting choices; see [ADR: Deployment Target](ADR-Deployment-Target).
+- Storybook is deployed to GitHub Pages by GitHub Actions, while the Vite frontend is deployed to Netlify and calls the Render-hosted backend. Netlify Deploy Previews cannot log in or call the API (backend CORS allows only the production origin). See [ADR: Deployment Target](ADR-Deployment-Target).
 - The frontend does not require Maven, Java, Open Liberty, or the database to run its component development tools.
 
 ## Team notes

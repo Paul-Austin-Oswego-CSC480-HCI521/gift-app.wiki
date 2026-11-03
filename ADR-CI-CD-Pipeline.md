@@ -24,10 +24,12 @@ Happo is now wired into the repository's Storybook workflow as the current imple
 
 ## Current interim setup
 
-GitHub Actions runs exactly two workflows in this repository today, both under `.github/workflows/`:
+GitHub Actions runs four workflows in this repository today, all under `.github/workflows/`:
 
+- [`unit-testing.yml`](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/blob/main/.github/workflows/unit-testing.yml) — runs the backend tests (`./mvnw test`, Java 21) on every push and pull request.
+- [`frontend-checks.yml`](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/blob/main/.github/workflows/frontend-checks.yml) — on pull requests targeting `main` or `develop`, runs four frontend jobs: Carbon lint (`npm run lint:carbon`), unit tests (`npm run test:unit`), Storybook tests (`npm run test:storybook`), and a production build (`npm run build`).
 - [`storybook-pages.yml`](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/blob/main/.github/workflows/storybook-pages.yml) — triggered by pushes to `feature/ui-start` or `main`, or a manual run. Installs the frontend dependencies, runs `npm run build-storybook`, and deploys `frontend/storybook-static` to GitHub Pages with the official Pages actions.
-- [`happo.yml`](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/blob/main/.github/workflows/happo.yml) — triggered by pushes to `main` and by pull requests targeting `main`. Installs the frontend dependencies and runs Happo visual/accessibility regression against the Storybook build, authenticating with the `HAPPO_API_KEY` and `HAPPO_API_SECRET` repository secrets.
+- [`happo.yml`](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/blob/main/.github/workflows/happo.yml) — triggered by pushes to `main` and by pull requests targeting `main` or `develop`. Installs the frontend dependencies and runs Happo visual/accessibility regression against the Storybook build, authenticating with the `HAPPO_API_KEY` and `HAPPO_API_SECRET` repository secrets. It is currently set to `continue-on-error` because the Happo screenshot quota is exhausted until 11/18, so it does not block merges until that is removed.
 
 See [GitHub Actions Guide](GitHub-Actions-Guide) for a beginner-friendly walkthrough of what GitHub Actions is, how to read a check's status on a PR, and how to re-run a failed job — this ADR stays focused on the decision and rationale, not day-to-day usage.
 

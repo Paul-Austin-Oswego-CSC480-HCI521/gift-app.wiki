@@ -11,10 +11,10 @@ Per [ADR: Testing Ownership](ADR-Testing-Ownership), Back-End owns **API and dat
 - The backend uses Open Liberty, MicroProfile/JAX-RS patterns, Maven, and Java 21 as required by the project README.
 - Current backend source and configuration live under `src/main/java/edu/oswego/csc480/rest/`, `src/main/liberty/config/`, and `src/main/resources/`.
 - `mvn liberty:dev` starts the backend locally, normally at `http://localhost:9080`.
-- The repository includes a Dockerfile for packaging the backend into an Open Liberty container image.
+- The repository includes a root `Dockerfile` for local packaging and a `Dockerfile.render` used for production on Render (builds the WAR, includes the PostgreSQL driver, and omits the development-only `DBTest` endpoint).
 - The frontend lives in `/frontend/` as a separate Node/Vite project and calls the backend through the configurable `VITE_API_BASE_URL` value.
-- The current database work is local/development-oriented PostgreSQL setup. The deployed frontend is not yet connected to a production Open Liberty backend and database.
-- Storybook is currently built by GitHub Actions and hosted on GitHub Pages; the frontend application is hosted on Netlify. These are interim deployment choices, not the final full-stack hosting decision. See [ADR: Deployment Target](ADR-Deployment-Target).
+- The backend is deployed on Render at `https://gift-app-rppl.onrender.com/gift-app/api` (health check `/gift-app/api/ping`), backed by Neon PostgreSQL, and the production Netlify frontend calls it. A sleeping instance can take about a minute to answer the first request. Setup and environment variables: [docs/render-deployment.md](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/blob/main/docs/render-deployment.md).
+- Storybook is built by GitHub Actions and hosted on GitHub Pages; the frontend application is hosted on Netlify. See [ADR: Deployment Target](ADR-Deployment-Target).
 
 ## Class materials: building with Open Liberty
 

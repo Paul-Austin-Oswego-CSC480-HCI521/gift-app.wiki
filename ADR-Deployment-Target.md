@@ -2,7 +2,7 @@
 
 Parent page: [Decisions](Decisions)
 
-**Status:** Proposed. Interim frontend hosting is in use; the long-term application deployment target is not decided. This revision adds evaluated options from the Netlify/Open Liberty spike (issue #54).
+**Status:** Decided (deployed 2026-10-20): Netlify frontend, Render backend, Neon database. Longevity, ownership, and cold-start concerns remain open follow-ups (see Consequences). The options below come from the Netlify/Open Liberty spike (issue #54) and are kept as history.
 
 ## Context
 
@@ -19,22 +19,18 @@ The database is already decided: [ADR-003](ADR-Database) selects Neon hosted Pos
 5. **Portability.** Free tiers change often, so we should be able to move hosts quickly.
 6. **Operational effort.** Patching, TLS, backups, and monitoring are ours to do on any self-managed VM.
 
-## Current interim state
+## Current deployed state
 
-The frontend is currently split across two hosting paths:
-
-- **Storybook:** GitHub Actions builds `frontend/storybook-static` and deploys it to GitHub Pages. This is a shared static Storybook site, currently triggered by pushes to `feature/ui-start` and `main`.
-- **Frontend application:** Netlify builds the Vite application from `frontend/` and publishes `dist`, using `VITE_API_BASE_URL` for the Open Liberty API endpoint.
-
-Known gaps in the current setup:
-
-- `netlify.toml` sets `VITE_API_BASE_URL` to `http://localhost:9080`, so the deployed site cannot reach any backend. The frontend falls back to the same value in `frontend/src/api/client.js`.
-- The root `Dockerfile` already builds an Open Liberty container (Java 21) from the WAR, so the backend is container-ready.
-- `server.xml` already defines a PostgreSQL data source with `sslmode="require"` and `POSTGRES_PASSWORD` from the environment, and a `<cors>` element driven by `${cors.allowed.domain}`.
+- **Frontend application:** Netlify builds the Vite application from `frontend/` and publishes `dist` at https://gift-app-project.netlify.app/. `VITE_API_BASE_URL` is set in Netlify's environment settings, not in `netlify.toml`; builds without it fall back to `http://localhost:9080/gift-app` in `frontend/src/api/client.js`.
+- **Backend:** Open Liberty runs on Render as a Docker web service built from `Dockerfile.render` (builds the WAR, includes the PostgreSQL driver, excludes the development `DBTest` endpoint). API base: `https://gift-app-rppl.onrender.com/gift-app/api`; health check: `/gift-app/api/ping`. The Render service is owned by one teammate's account. Setup and environment variables are in the repository's [docs/render-deployment.md](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/blob/main/docs/render-deployment.md).
+- **Database:** Neon PostgreSQL ([ADR-003](ADR-Database)); the backend reads `POSTGRES_PASSWORD` from the environment.
+- **Storybook:** GitHub Actions deploys `frontend/storybook-static` to GitHub Pages (https://paul-austin-oswego-csc480-hci521.github.io/gift-app/) on pushes to `main` (and `feature/ui-start`) or a manual run.
+- **CORS:** the backend allows only the production Netlify origin (`FRONTEND_ORIGIN`). Netlify Deploy Previews can show pages but cannot log in or call the API.
+- **Cold starts:** a sleeping Render instance can take about a minute to answer the first request.
 
 ## Answers to the spike questions (issue #54)
 
-- **Where will Open Liberty run?** Not decided. See the options below. Netlify cannot host it.
+- **Where will Open Liberty run?** Render (see Decision). Netlify cannot host it. The options below were evaluated before that choice.
 - **Direct call or proxy?** Direct calls work with the existing CORS configuration: set `cors.allowed.domain` to the frontend origin. A proxy for `/api/*` avoids CORS but ties API traffic to the frontend host's limits and still needs a public HTTPS backend. Direct is the default.
 - **Does the backend need HTTPS?** Yes. An HTTPS frontend calling an `http://` backend is blocked as mixed content. Managed container hosts terminate TLS at their edge, so Liberty can serve plain HTTP inside the container.
 - **How does the frontend get the backend URL per environment?** Set `VITE_API_BASE_URL` in the host's environment settings rather than committing it in `netlify.toml`. Vite inlines it at build time, so changing it requires a rebuild.
@@ -90,18 +86,14 @@ Demo mode can be added to any bundle as a backstop. Student-credit options (Bund
 
 ## Decision
 
-No permanent full-stack deployment target has been selected. The current interim arrangement is GitHub Pages for Storybook and Netlify for the frontend application, with the database on Neon ([ADR-003](ADR-Database)).
-
-Recommendation for the team to discuss: **Bundle 1** (Cloudflare Pages + Google Cloud Run + Neon), with **demo mode** as the fallback. It has the best match for the longevity and cost drivers, reuses the existing Dockerfile, and keeps the stack portable. Full Stack, in coordination with QA on the CI/CD ADR, should record the final decision here.
+The team deployed **Netlify (frontend) + Render (backend, Docker) + Neon (database)**, with GitHub Pages for Storybook. This is close to Bundle 2 above, with Netlify in place of GitHub Pages for the application. The earlier recommendation (Bundle 1: Cloudflare Pages + Google Cloud Run + Neon, with demo mode as a fallback) was not adopted; it remains the documented migration path if Render's terms or cold starts become a problem.
 
 ## Consequences
 
-If we adopt the recommendation:
-
-- Move `VITE_API_BASE_URL` out of `netlify.toml` and into the frontend host's environment settings. Set `cors.allowed.domain` on the backend to the frontend origin.
-- Pick an account owner for the backend host and document a handover process, so the app does not depend on one person's personal account.
-- Set a budget alert on any account that needs a card.
-- Expect a slow first request after idle (Cloud Run cold start plus Neon wake). The UI should show a loading state rather than fail.
+- `VITE_API_BASE_URL` lives in Netlify's environment settings, and the backend's `FRONTEND_ORIGIN` is the production Netlify origin. Never leave a deployed build pointing at localhost.
+- Preview deployments cannot call the API until their origins are explicitly approved on the backend; do not allow all origins.
+- The backend host depends on one person's Render account. Still open: name a backup owner and document a handover process.
+- Expect a slow first request after idle (Render wake plus Liberty startup plus Neon wake). The UI should show a loading state rather than fail.
 - Keep the stack portable (Docker image, environment-variable configuration, standard PostgreSQL) so we can move if a free tier changes.
 
 A permanent choice must also address JWT secrets, database credentials, audit logs, backups, monitoring, and accessibility testing, plus the cost or expiry of any free tier or student credit.
