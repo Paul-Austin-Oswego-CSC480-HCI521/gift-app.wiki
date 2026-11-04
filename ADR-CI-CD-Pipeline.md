@@ -2,7 +2,7 @@
 
 Parent page: [Decisions](Decisions)
 
-**Status:** Accepted.
+**Status:** Decided. GitHub Actions has been in use since 2026-09-14 (first workflow added) and is the repository-wide CI/CD platform.
 
 ## Context
 

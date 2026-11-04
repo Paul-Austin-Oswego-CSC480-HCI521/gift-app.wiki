@@ -7,7 +7,7 @@ ADRs are numbered in creation order. They are grouped below by their current sta
 ## Decided ADRs
 
 - [ADR-001: Frontend Framework](ADR-Frontend-Framework) — Decided 2026-09-04
-- [ADR-002: CI/CD Pipeline](ADR-CI-CD-Pipeline) — Accepted 2026-11-03; GitHub Actions
+- [ADR-002: CI/CD Pipeline](ADR-CI-CD-Pipeline) — Decided; GitHub Actions, in use since 2026-09-14
 - [ADR-003: Database](ADR-Database) — Decided 2026-09-14; Neon hosted PostgreSQL
 - [ADR-004: Deployment Target](ADR-Deployment-Target) — Decided (deployed 2026-10-20); Netlify frontend, Render backend (Docker), Neon database, Storybook on GitHub Pages
 - [ADR-006: Testing Ownership](ADR-Testing-Ownership) — Decided 2026-09-25; Front-End owns visual regression & component tests, Back-End owns API/DB tests, QA owns user workflows/regression/load-stress/SVT, Playwright standardized for E2E
