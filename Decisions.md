@@ -7,6 +7,7 @@ ADRs are numbered in creation order. They are grouped below by their current sta
 ## Decided ADRs
 
 - [ADR-001: Frontend Framework](ADR-Frontend-Framework) — Decided 2026-09-04
+- [ADR-002: CI/CD Pipeline](ADR-CI-CD-Pipeline) — Accepted 2026-11-03; GitHub Actions
 - [ADR-003: Database](ADR-Database) — Decided 2026-09-14; Neon hosted PostgreSQL
 - [ADR-004: Deployment Target](ADR-Deployment-Target) — Decided (deployed 2026-10-20); Netlify frontend, Render backend (Docker), Neon database, Storybook on GitHub Pages
 - [ADR-006: Testing Ownership](ADR-Testing-Ownership) — Decided 2026-09-25; Front-End owns visual regression & component tests, Back-End owns API/DB tests, QA owns user workflows/regression/load-stress/SVT, Playwright standardized for E2E
@@ -14,7 +15,6 @@ ADRs are numbered in creation order. They are grouped below by their current sta
 
 ## Proposed ADRs
 
-- [ADR-002: CI/CD Pipeline](ADR-CI-CD-Pipeline) — Repository-wide policy remains open; GitHub Actions is the current working implementation (backend unit tests, frontend checks, Storybook, Happo)
 - [ADR-005: App Name](ADR-App-Name) — Repo renamed to `gift-app` as a working name; final product name still open
 
 ## Decision Gaps To Triage
@@ -27,7 +27,7 @@ needs documenting.
 - **Authentication and JWT lifecycle:** token issuance, storage, refresh/expiry, validation, and logout responsibilities.
 - **Frontend/backend API contract:** resource schemas, error responses, versioning, and ownership of contract changes.
 - **Database deployment topology:** application/database environments, migrations, backups, and operational ownership beyond the provider choice in ADR-003.
-- **CI/CD required checks:** whether Storybook publishing, Happo, and (eventually) Playwright are blocking or advisory merge gates. (Testing *ownership* by team and layer is now settled — see ADR-006.)
+- **CI/CD required checks:** which Actions workflows (backend/frontend tests, Storybook, Happo, and eventually Playwright) should be blocking merge gates. Actions is the selected CI/CD platform, but the branch rulesets currently name no required status checks. (Testing *ownership* by team and layer is now settled — see ADR-006.)
 - **Production hosting operations:** the deployment target is decided in ADR-004; still open are a backup owner for the Render account, whether Netlify Deploy Preview origins should be allowed by CORS, and how to handle Render cold starts.
 - **Usability analytics governance:** consent, masking, retention, access, and acceptable use for Microsoft Clarity recordings and heatmaps.
 
