@@ -37,12 +37,12 @@
 - **Decided**
   - [ADR-001: Frontend Framework](ADR-Frontend-Framework)
     - [Front End UI Framework options](Front-End-UI-Framework-options)
+  - [ADR-002: CI/CD Pipeline](ADR-CI-CD-Pipeline)
+    - [SVT CI/CD Flow with GitOps](SVT-CI-CD-Flow-with-GitOps-(Student-%26-Free-Tier-Alternative))
+    - [Frontend CI Proposal](Frontend-CI-Proposal)
   - [ADR-003: Database](ADR-Database)
   - [ADR-004: Deployment Target](ADR-Deployment-Target)
   - [ADR-006: Testing Ownership](ADR-Testing-Ownership)
   - [ADR-007: Frontend Role Delegation](ADR-Frontend-Role-Delegation)
 - **Proposed**
-  - [ADR-002: CI/CD Pipeline](ADR-CI-CD-Pipeline)
-    - [SVT CI/CD Flow with GitOps](SVT-CI-CD-Flow-with-GitOps-(Student-%26-Free-Tier-Alternative))
-    - [Frontend CI Proposal](Frontend-CI-Proposal)
   - [ADR-005: App Name](ADR-App-Name)
