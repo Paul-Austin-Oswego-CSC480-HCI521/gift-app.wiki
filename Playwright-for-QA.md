@@ -13,18 +13,22 @@ Playwright complements, rather than replaces:
 See [ADR: Testing Ownership](ADR-Testing-Ownership) for the team responsibilities and
 [E2E Testing with Playwright](E2E-Testing-with-Playwright) for the frontend test walkthrough.
 
-## Run the tests
+## Use a Codespace to write and run tests
 
-Open the repository in a Codespace or use a local clone with Node installed. From `frontend/`, install
-Chromium once, then run the test suite:
+You can create and run these tests entirely in a Codespace. Because the shared test fixture mocks API
+responses, you do not need to start the Java backend or database, or configure API secrets. Open a
+Codespace for a branch containing the E2E setup, then run these commands in its terminal:
 
 ```bash
+cd frontend
 npx playwright install chromium
 npm run test:e2e
 ```
 
-The test command starts the Vite dev server for you. To pick tests and inspect their steps in a
-browser UI, run `npm run test:e2e:ui`. To record browser actions and get locator suggestions, run:
+Install Chromium once per Codespace. `npm run test:e2e` starts the Vite dev server for you. The same
+commands work from a local clone with Node installed. To pick tests and inspect their steps in a
+browser UI, run `npm run test:e2e:ui`. To record browser actions and get locator suggestions, start
+the app with `npm run dev`, then run:
 
 ```bash
 npx playwright codegen http://localhost:5173
