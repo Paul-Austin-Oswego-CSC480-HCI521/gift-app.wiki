@@ -18,6 +18,10 @@ If you're new to the repo (including future us, several sprints from now), start
 
 **[GitHub Codespaces and Dev Containers](GitHub-Codespaces-and-Dev-Containers)** — how to launch a one-click cloud dev environment for this repo, and what's pre-installed in it.
 
+**[E2E Testing with Playwright](E2E-Testing-with-Playwright)** — how to run and write mock-based browser tests for frontend user flows.
+
+**[Test Hooks (data-testid) Convention](Test-Hooks-data-testid-Convention)** — how to add stable selectors for those tests.
+
 Use the sidebar to navigate directly to any page. The sidebar groups pages by purpose: orientation, team pages, GitHub/contributing workflow, tooling guides, and ADRs.
 
 ## Where knowledge belongs

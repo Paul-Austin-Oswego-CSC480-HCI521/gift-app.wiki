@@ -8,12 +8,15 @@ Parent page: [ADR: CI/CD Pipeline](ADR-CI-CD-Pipeline)
 
 Frontend (`/frontend/`) has local tooling — Storybook, an accessibility test runner, and Happo visual/accessibility regression testing — wired into GitHub Actions. This page describes the frontend portion of the pipeline as input to the larger QA + Full Stack decision, alongside QA's own SVT/backend testing needs — see [SVT CI CD Flow with GitOps](SVT-CI-CD-Flow-with-GitOps-(Student-%26-Free-Tier-Alternative)).
 
-## Proposed checks, on a PR touching `frontend/**`
+## Proposed checks
+
+The `frontend-checks.yml` workflow runs on pull requests targeting `main` or `develop`.
 
 1. `npm ci` — clean install from the lockfile.
 2. `npm run build-storybook` — sanity build; fails if a story is broken.
 3. `npm run test:a11y` — runs every story headlessly and checks it renders and passes accessibility checks (axe-core via the Storybook a11y addon).
 4. Happo visual and accessibility regression testing — runs against the Storybook integration and needs `HAPPO_API_KEY` and `HAPPO_API_SECRET` stored as repository secrets.
+5. **E2E with Playwright** — installs Chromium and runs `npm run test:e2e` against the mocked frontend API. Playwright captures a trace on the first retry. The job uploads `frontend/playwright-report/` as the `playwright-report` artifact for 7 days; download it and open `index.html` to inspect results and available traces. See [E2E Testing with Playwright](E2E-Testing-with-Playwright) for writing tests and viewing reports.
 
 The first three work locally today, and Happo is now wired into `.github/workflows/happo.yml`. The workflow runs on pushes to `main` and pull requests targeting `main`. The repository's current implementation uses GitHub Actions, but the repository-wide CI/CD decision remains open pending QA and Full Stack review.
 

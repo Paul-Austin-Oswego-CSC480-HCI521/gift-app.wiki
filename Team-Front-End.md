@@ -81,7 +81,7 @@ Frontend work is split into specialized lanes (component builder, test writer, p
 
 ## Testing ownership
 
-Per [ADR: Testing Ownership](ADR-Testing-Ownership), Front-End owns **visual regression and component unit tests** — Storybook + Happo for visual/accessibility regression (see [Storybook Guide](Storybook-Guide), [ADR: CI/CD Pipeline](ADR-CI-CD-Pipeline)) and Vitest for component-level unit tests. QA owns end-to-end/SVT testing on top of this, using Playwright (see [Playwright for QA](Playwright-for-QA)).
+Per [ADR: Testing Ownership](ADR-Testing-Ownership), Front-End owns **visual regression and component unit tests** — Storybook + Happo for visual/accessibility regression (see [Storybook Guide](Storybook-Guide), [ADR: CI/CD Pipeline](ADR-CI-CD-Pipeline)) and Vitest for component-level unit tests. QA owns end-to-end/SVT testing on top of this, using Playwright (see [E2E Testing with Playwright](E2E-Testing-with-Playwright) and [Playwright for QA](Playwright-for-QA)). Frontend contributors should follow the [Test Hooks (data-testid) Convention](Test-Hooks-data-testid-Convention) when adding selectors for those tests.
 
 ## Coordinating with Backend
 

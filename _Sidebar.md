@@ -26,6 +26,8 @@
 
 **Tooling Guides**
 - [Storybook Guide](Storybook-Guide)
+- [E2E Testing with Playwright](E2E-Testing-with-Playwright)
+- [Test Hooks (data-testid) Convention](Test-Hooks-data-testid-Convention)
 - [Playwright for QA (SVT)](Playwright-for-QA)
 - [Microsoft Clarity for unmoderated usability testing](Microsoft-Clarity-Unmoderated-Testing)
 - [Figma Team](Figma-Team)
