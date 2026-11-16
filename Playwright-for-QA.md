@@ -13,26 +13,56 @@ Playwright complements, rather than replaces:
 See [ADR: Testing Ownership](ADR-Testing-Ownership) for the team responsibilities and
 [E2E Testing with Playwright](E2E-Testing-with-Playwright) for the frontend test walkthrough.
 
-## Use a Codespace to write and run tests
+## Start a Codespace
 
-You can create and run these tests entirely in a Codespace. Because the shared test fixture mocks API
-responses, you do not need to start the Java backend or database, or configure API secrets. Open a
-Codespace for a branch containing the E2E setup, then run these commands in its terminal:
+A **repository** (repo) is the project's collection of files on GitHub. A **Codespace** is your own
+development environment in the cloud: it opens the repo in a browser-based editor, so you can edit
+files and run commands without installing the project on your computer. A **branch** is a separate
+line of work in the repo.
+
+1. Sign in to GitHub and open the [Gift App repository](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app).
+2. Above the file list, use the branch dropdown (the button showing the current branch name) to
+   select a branch that contains the E2E setup. The setup is on `feature/60-playwright-readiness`;
+   use that branch until it is merged into your working branch. The branch shown in the screenshot
+   is an example, not necessarily the branch with the tests.
+3. Click the green **Code** button and select the **Codespaces** tab. Click the **+** button
+   (or **Create codespace on ...**), and check that the displayed branch is the one you selected.
+
+   ![The GitHub Code menu with the Codespaces tab selected and the plus button for creating a Codespace](https://raw.githubusercontent.com/wiki/Paul-Austin-Oswego-CSC480-HCI521/gift-app/Playwright-QA-create-codespace.png)
+
+4. Wait for the Codespace to open and finish setting up. You'll see an editor with the project files
+   in the left-hand Explorer. The initial setup installs the frontend dependencies.
+5. In the editor, choose **Terminal > New Terminal**. A terminal is the panel where you type
+   commands; press Enter after each command below. See
+   [GitHub Codespaces and Dev Containers](GitHub-Codespaces-and-Dev-Containers) for more detail.
+
+## Run the tests
+
+You can create and run these tests entirely in the Codespace. Because the shared test fixture mocks
+API responses, you do not need to start the Java backend or database, or configure API secrets. In
+the terminal, type:
 
 ```bash
 cd frontend
-npx playwright install chromium
+npx playwright install --with-deps chromium
 npm run test:e2e
 ```
 
-Install Chromium once per Codespace. `npm run test:e2e` starts the Vite dev server for you. The same
-commands work from a local clone with Node installed. To pick tests and inspect their steps in a
-browser UI, run `npm run test:e2e:ui`. To record browser actions and get locator suggestions, start
-the app with `npm run dev`, then run:
+`cd frontend` moves the terminal into the frontend folder. Install Chromium and its system
+dependencies once per Codespace; `npm run test:e2e` starts the Vite dev server and runs the tests
+without opening a browser window. Read the terminal output to see which tests passed or failed.
+
+The same tests can also run from a local clone with Node installed. Playwright's UI mode
+(`npm run test:e2e:ui`) and Codegen open graphical windows and need a graphical display. For
+Codegen, first start the app with `npm run dev`, then run this in another terminal:
 
 ```bash
 npx playwright codegen http://localhost:5173
 ```
+
+Codegen does not automatically use the test fixtures; import the shared fixture in your saved test.
+For Codespace setup and usage limits, see
+[GitHub Codespaces and Dev Containers](GitHub-Codespaces-and-Dev-Containers).
 
 ## Write and debug a test
 
