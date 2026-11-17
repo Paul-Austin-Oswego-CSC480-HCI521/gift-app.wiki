@@ -1,156 +1,122 @@
 # Playwright for QA
 
-[Playwright](https://playwright.dev/) runs a browser and carries out steps a person might take,
-such as filling in a form and clicking a button. An **end-to-end (E2E) test** is a repeatable script
-that checks a flow like logging in.
+[Playwright](https://playwright.dev/) runs a real browser through user flows and checks the results.
+The repository has two separate end-to-end (E2E) suites: a **mocked suite** for fast, reliable
+frontend checks, and a **live suite** for flows that must use the real backend and database.
 
-The E2E setup currently lives on `feature/60-playwright-readiness`, not `develop`. Its tests use
-**mocked data**: prepared responses stand in for the backend. That lets you check frontend behavior
-without starting the Java backend or database. These tests do not yet verify the full system against
-the real backend.
+The setup and starter tests are introduced in [PR #242](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/pull/242).
+While that PR is open, create a Codespace from its `feature/60-playwright-readiness` branch. After it
+is merged, use a branch that includes the setup. The PR's
+[E2E README](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/blob/feature/60-playwright-readiness/frontend/e2e/README.md)
+explains the fixtures and test conventions; the
+[candidate tests guide](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/blob/feature/60-playwright-readiness/frontend/e2e/CANDIDATE-TESTS.md)
+walks through recording and saving a test.
 
 Playwright complements, rather than replaces:
 
-- **Vitest** — frontend logic and component tests.
-- **Storybook tests** — story rendering, accessibility, and any story interactions.
-- **Backend tests** — API and database behavior.
+- **Vitest** for frontend logic and component tests.
+- **Storybook tests** for story rendering, accessibility, and story interactions.
+- **Backend tests** for API and database behavior.
 
-See [ADR: Testing Ownership](ADR-Testing-Ownership) for the team responsibilities and
+See [ADR: Testing Ownership](ADR-Testing-Ownership) for team responsibilities and
 [E2E Testing with Playwright](E2E-Testing-with-Playwright) for the frontend test walkthrough.
 
-## Start a Codespace
+## Set up a Codespace
 
-A **repository** (repo) is the project's collection of files on GitHub. A **Codespace** is your own
-development environment in the cloud: it opens the repo in a browser-based editor, so you can edit
-files and run commands without installing the project on your computer. A **branch** is a separate
-line of work in the repo.
+1. Open the [Gift App repository](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app),
+   select a branch that contains PR #242, then choose **Code > Codespaces > +**.
+2. Wait for setup to finish. The dev container installs Node.js 22, frontend dependencies, and
+   Playwright's Chromium browser and system dependencies automatically.
+3. Open **Terminal > New Terminal** and check the mocked suite:
+   ```bash
+   cd frontend
+   npm run test:e2e
+   ```
+   The initial suite has 8 tests. These tests use a fake API; no Java backend, database, or account
+   credentials are needed.
 
-1. Sign in to GitHub and open the [Gift App repository](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app).
-2. Above the file list, use the branch dropdown (the button showing the current branch name) to
-   select `feature/60-playwright-readiness` (type its name into the search box if needed). Once the
-   setup is merged, you can instead select a branch that includes it. The screenshot shows `develop`
-   as an example; it does not yet contain this setup.
-3. Click the green **Code** button and select the **Codespaces** tab. Click the **+** button
-   (or **Create codespace on ...**), and check that the displayed branch is the one you selected.
+If you already had a Codespace before the setup was added, rebuild it with **Rebuild Container** from
+the command palette (`Ctrl+Shift+P` or `Cmd+Shift+P`) so it picks up the dev container changes.
 
-   ![The GitHub Code menu with the Codespaces tab selected and the plus button for creating a Codespace](https://raw.githubusercontent.com/wiki/Paul-Austin-Oswego-CSC480-HCI521/gift-app/Playwright-QA-create-codespace.png)
+## Mocked tests: run and record
 
-4. Wait for the Codespace to open and finish setting up. You'll see an editor with the project files
-   in the left-hand Explorer. The initial setup installs the frontend dependencies.
-5. In the editor, choose **Terminal > New Terminal**. A terminal is the panel where you type
-   commands; press Enter after each command below. See
-   [GitHub Codespaces and Dev Containers](GitHub-Codespaces-and-Dev-Containers) for more detail.
+Put ordinary frontend-flow tests in `frontend/e2e/`. The API is mocked for every test, so runs are
+repeatable and do not change real data. The main Playwright config only discovers tests in `e2e/`;
+the live suite is kept out of CI.
 
-## Run the tests
-
-You can create and run these tests entirely in the Codespace. Because the shared test fixture mocks
-API responses, you do not need to start the Java backend or database, or configure API secrets. In
-the terminal, type:
+From `frontend/`, use:
 
 ```bash
-cd frontend
-npx playwright install --with-deps chromium
+npm run test:e2e                  # all mocked tests, headless; starts Vite automatically
+npx playwright test login         # only tests whose names/files match "login"
+npm run test:e2e:ui                # choose tests and step through them in UI mode
+npm run test:e2e -- --headed       # show the browser while tests run
+npm run record -- --list           # list the ready-made recording scenarios
+npm run record -- people           # record a mocked, signed-in People-page flow
+npm run record -- people --url=/upcoming-dates
+npx playwright show-report         # open the last HTML report
+```
+
+In a Codespace, recorded browser windows appear in its virtual desktop. Open the **Ports** tab,
+select port **6080** ("Desktop (noVNC)"), click **Connect**, and enter `vscode`. Keep that desktop
+tab open, then run `npm run record -- <scenario>` in a terminal in `frontend/`. The app, fake API,
+and Playwright Inspector start for you. Click **Record** in the Inspector, interact with the app,
+and use its assertion tools to add at least one check. The terminal prints a test scaffold; copy
+that scaffold and the recorded `await` steps into a new `e2e/<feature>.spec.js` file.
+
+For detailed recording instructions and troubleshooting, follow
+[Record your first test](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/blob/feature/60-playwright-readiness/frontend/e2e/CANDIDATE-TESTS.md#record-your-first-test).
+It also explains how to copy code from the virtual desktop if its clipboard does not paste directly
+into VS Code.
+
+Import `test` and `expect` from `./fixtures/index.js` so the test uses the mocked API. Use
+`signIn(page)` before `page.goto()` when the test needs an already signed-in user; do not use it to
+test login. Call `mockApi(page, overrides)` before navigation to simulate errors, empty responses,
+or delays. Prefer accessible roles and labels; use stable `data-testid` hooks when needed, especially
+for repeated items and Carbon controls. For Carbon text inputs, the test id is on the wrapper, so
+fill the nested input, e.g.:
+
+```js
+await page.getByTestId("login-email-input").locator("input").fill("test@example.com");
+```
+
+Run the new test by name and then run the full suite before opening a PR:
+
+```bash
+npx playwright test people-profile
 npm run test:e2e
 ```
 
-`cd frontend` moves the terminal into the frontend folder. Install Chromium and its system
-dependencies once per Codespace; `npm run test:e2e` starts the Vite dev server and runs the tests
-without opening a browser window. Read the terminal output to see which tests passed or failed.
+## Live tests: real service and database
 
-To run only the existing login tests, type `npx playwright test login` in the same terminal. If a
-test fails, read the error and the name of the test in the terminal output; ask a teammate for help
-if it is unclear. To return to the whole suite, run `npm run test:e2e` again.
+Tests that verify real login, database persistence, or real authorization belong in
+`frontend/e2e-live/`, not `e2e/`. The live suite uses the deployed application and real backend; it
+can be affected by service availability and shared test data. It is run manually, not in CI, and the
+backend is expected to be reliably awake at **8pm EST**.
 
-## Try Codegen
-
-**Codegen** is Playwright's test generator. It opens a browser and records your clicks and typing
-as code, which you can copy and adapt into a test. Read the
-[official Playwright Codegen guide](https://playwright.dev/docs/codegen) for a visual walkthrough.
-
-Codegen opens graphical windows; a browser-based Codespace terminal does not automatically provide
-a graphical desktop. You can still write and run the headless tests in your Codespace as described
-above. To use Codegen, use a local checkout with Node, the frontend dependencies, and Playwright's
-Chromium installed, or an environment with a graphical display.
-
-In a terminal in `frontend/`, start the app with `npm run dev` and leave it running. Open a second
-terminal in `frontend/` and run:
+Ask a developer for the shared test account, then set `LIVE_TEST_EMAIL` and `LIVE_TEST_PASSWORD` in
+your terminal environment. Never put credentials in a test or commit them. From `frontend/`:
 
 ```bash
-npx playwright codegen http://localhost:5173
+npm run test:e2e:live
+npm run record:live
+npx playwright show-report playwright-report-live
 ```
 
-Click through the page in the browser, then copy the generated steps into a test file and add checks
-for what should happen. Codegen does **not** automatically use the project's mocked API or sign-in
-fixture while recording, so a flow requiring the backend or login may not work during recording.
-When adapting the generated code, import the shared fixture described below so the saved test uses
-the mock API.
+If the live setup cannot wake the backend, report the run as **blocked**, not as a test failure.
+Record the site URL, commit SHA, date/time, and result. Live tests share an account and database:
+they run one at a time without retries, and must clean up any data they create. See the
+[live testing README](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/blob/feature/60-playwright-readiness/frontend/e2e-live/README.md)
+before running or adding one. `npm run test:e2e:all` runs the mocked suite and then the live suite;
+use it only when you intend to run both.
 
-## Write your first test
+## CI results and reports
 
-A **test file** contains steps and checks; an **assertion** checks that the result is what you
-expected. To try one based on the existing login test:
+The frontend workflow runs the mocked E2E suite for pull requests targeting `main` or `develop`.
+It also checks test IDs and enforces that workflows and the main Playwright config cannot reach
+`e2e-live/`. CI never runs against the live service. On a failed run, download the
+`playwright-report` artifact from the Actions run and open `index.html`; a failed test's first retry
+also captures a trace that can be inspected step by step.
 
-1. In the Codespace Explorer, open `frontend`, then `e2e`. Create a file there named
-   `qa-login.spec.js`.
-2. Paste the following into the file and save it:
-
-   ```js
-   import { test, expect } from "./fixtures/index.js";
-
-   test("logs in and shows the dashboard", async ({ page }) => {
-     await page.goto("/");
-     await page.getByTestId("login-email-input").locator("input").fill("test@example.com");
-     await page.getByTestId("login-password-input").locator("input").fill("password123");
-     await page.getByTestId("login-submit-button").click();
-     await expect(page).toHaveURL(/\/dashboard$/);
-     await expect(page.getByTestId("dashboard-page")).toBeVisible();
-   });
-   ```
-
-3. In the terminal, from `frontend/`, run `npx playwright test qa-login`. A passing result means
-   the mocked login reached the dashboard and the dashboard was visible. This duplicates an existing
-   test, so delete the practice file when you're done.
-
-The first line imports the project's shared **fixture** (reusable test setup). It supplies the mocked
-API automatically. `page.goto` opens a page, the `fill` and `click` lines interact with it, and
-`expect` checks the result. For a real contribution, put new tests in
-`frontend/e2e/<feature>.spec.js` and import `test` and `expect` from `./fixtures/index.js`, not
-directly from Playwright.
-For changes you intend to share, create a feature branch and open a pull request; see
-[Branching and Pull Requests](Branching-and-Pull-Requests).
-
-Use an accessible role or label when its name is stable, and `data-testid` as the fallback. For
-repeated items, use a stable data id rather than a list position. See
-[Test Hooks (data-testid) Convention](Test-Hooks-data-testid-Convention) for naming and Carbon input
-details. The login spec shows filling Carbon inputs, submitting the form, and checking the resulting
-page.
-
-The shared setup uses Storybook data from `frontend/src/mocks/`. For a test that needs a different
-response, import `mockApi` from `./fixtures/index.js` and call it before `page.goto()`. For tests
-that need an already signed-in user, import `signIn` and call `await signIn(page)` before
-`page.goto()`; it supplies the login token. Don't call `signIn` in a test of login itself. See
-[E2E Testing with Playwright](E2E-Testing-with-Playwright) for examples.
-
-## Find results and debug
-
-To open the HTML report from the last run, use:
-
-```bash
-npx playwright show-report
-```
-
-In a Codespace, open the forwarded link shown in the terminal or the **Ports** tab in the editor.
-Stop the report server with `Ctrl+C` in the terminal when you're finished.
-
-The feature branch adds an `e2e` job to the frontend workflow for pull requests targeting `main` or
-`develop`; that job is not yet on `develop`. It installs Chromium, runs `npm run test:e2e`, and
-uploads `frontend/playwright-report/` as the `playwright-report` artifact for 7 days. An artifact
-is a file bundle attached to a GitHub Actions run. To find it, open the repository's **Actions** tab,
-select the workflow run, and download **playwright-report** from its artifacts. Open `index.html`
-in the downloaded report. Playwright captures a trace on the first retry; a trace lets you step
-through what happened in the browser.
-
-Testing against the real backend and a seeded database may be a later effort. For the current
-mock-based setup and complete commands, see the repository's
-[E2E README](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/blob/feature/60-playwright-readiness/frontend/e2e/README.md)
-and [login spec](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/blob/feature/60-playwright-readiness/frontend/e2e/login.spec.js).
+For more information about other frontend test layers, see
+[Frontend Testing](https://github.com/Paul-Austin-Oswego-CSC480-HCI521/gift-app/blob/feature/60-playwright-readiness/frontend/docs/frontend-testing.md).
